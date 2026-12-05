@@ -214,12 +214,14 @@ function toggleMenu(){
   b.classList.toggle('abierta', abierto);
   b.setAttribute('aria-expanded', abierto);
 }
+var ignorarHasta=0;
 document.querySelectorAll('nav a').forEach(function(a){
   a.addEventListener('click', function(){
     document.querySelector('nav').classList.remove('abierto');
     var b=document.querySelector('.hamburguesa');
     b.classList.remove('abierta');
     b.setAttribute('aria-expanded','false');
+    ignorarHasta=Date.now()+800;
   });
 });
 /* Selección por arrastre en el menú móvil: se mantiene presionado, se desliza el dedo por las opciones y al soltar se abre la que quedó bajo el dedo. */
@@ -265,10 +267,15 @@ document.querySelectorAll('nav a').forEach(function(a){
   }
   window.addEventListener('scroll', function(){
     var y=window.scrollY||0;
+    if(Date.now()<ignorarHasta){ mostrar(); refY=y; return; }
     if(y<=0){ mostrar(); refY=0; return; }
-    if(!oculto && y>refY+40){ esconder(); refY=y; }
-    else if(oculto && y<refY-40){ mostrar(); refY=y; }
-    else if(!oculto){ refY=Math.min(refY,y); }
+    if(oculto){
+      if(y<refY-10){ mostrar(); refY=y; }
+      else { refY=Math.max(refY,y); }
+    } else {
+      if(y>refY+10){ esconder(); refY=y; }
+      else { refY=Math.min(refY,y); }
+    }
   }, {passive:true});
 })();
 </script>
