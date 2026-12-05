@@ -172,7 +172,7 @@ function toggleMenu(){
   b.classList.toggle('abierta', abierto);
   b.setAttribute('aria-expanded', abierto);
 }
-var ignorarHasta=0;
+var ignorarHasta=0, enSalto=false, saltoTimer=null;
 document.querySelectorAll('nav a').forEach(function(a){
   a.addEventListener('click', function(){
     document.querySelector('nav').classList.remove('abierto');
@@ -180,6 +180,9 @@ document.querySelectorAll('nav a').forEach(function(a){
     b.classList.remove('abierta');
     b.setAttribute('aria-expanded','false');
     ignorarHasta=Date.now()+800;
+    enSalto=true;
+    clearTimeout(saltoTimer);
+    saltoTimer=setTimeout(function(){ enSalto=false; }, 2000);
   });
 });
 /* Selección por arrastre en el menú móvil: se mantiene presionado, se desliza el dedo por las opciones y al soltar se abre la que quedó bajo el dedo. */
@@ -228,7 +231,7 @@ document.querySelectorAll('nav a').forEach(function(a){
     if(!window.matchMedia('(max-width:640px)').matches){ mostrar(); refY=y; return; }
     var nav=document.querySelector('nav');
     if(nav && nav.classList.contains('abierto')){ refY=y; return; }
-    if(Date.now()<ignorarHasta){ mostrar(); refY=y; return; }
+    if(enSalto || Date.now()<ignorarHasta){ mostrar(); refY=y; clearTimeout(saltoTimer); saltoTimer=setTimeout(function(){ enSalto=false; }, 250); return; }
     if(y<=0){ mostrar(); refY=0; return; }
     if(oculto){
       if(y<refY-10){ mostrar(); refY=y; }
