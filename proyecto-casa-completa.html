@@ -17,7 +17,14 @@
   .logo .nombre span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
   nav a{color:#fff; text-decoration:none; margin-left:18px; font-size:15px}
   nav a:hover{text-decoration:underline}
-  .lang{background:#fff; color:var(--azul-oscuro); border:none; padding:6px 12px; border-radius:20px; cursor:pointer; font-weight:bold}
+  .interruptor{display:flex; flex-direction:column; width:46px; border-radius:10px; overflow:hidden; border:2px solid rgba(255,255,255,.4); background:#0a2c4e; box-shadow:0 2px 6px rgba(0,0,0,.35); flex:none}
+  .interruptor .mitad{border:0; padding:5px 0; cursor:pointer; display:flex; align-items:center; justify-content:center; background:transparent}
+  .interruptor .mitad svg{display:block; border-radius:2px}
+  .interruptor .usa svg{width:34px; height:18px}
+  .interruptor .esp svg{width:27px; height:18px}
+  .interruptor .mitad.activa{background:rgba(255,255,255,.16); box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+  .interruptor .mitad:not(.activa) svg{filter:grayscale(.65) brightness(.7); opacity:.7}
+  .interruptor .mitad + .mitad{border-top:1px solid rgba(255,255,255,.25)}
   .contenido{max-width:1100px; margin:0 auto; padding:36px 20px; display:grid; grid-template-columns:1fr 300px; gap:36px}
   .migas{font-size:14px; color:#666; margin-bottom:14px} .migas a{color:var(--azul-oscuro); font-weight:bold}
   h1{color:var(--azul-oscuro); font-size:28px; line-height:1.25; margin-bottom:4px}
@@ -64,7 +71,14 @@
       <a href="portafolio.html" data-es="Portafolio" data-en="Portfolio">Portafolio</a>
       <a href="index.html#resenas" data-es="Reseñas" data-en="Reviews">Reseñas</a>
       <a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
-      <button class="lang" onclick="cambiarIdioma()">EN / ES</button>
+            <div class="interruptor" role="group" aria-label="Idioma / Language">
+        <button type="button" class="mitad usa" data-lang="en" onclick="cambiarIdioma('en')" aria-label="English" title="English">
+          <svg viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><path fill="#b22234" d="M0 0h19v.77H0zM0 1.54h19v.77H0zM0 3.08h19v.77H0zM0 4.62h19v.77H0zM0 6.15h19v.77H0zM0 7.69h19v.77H0zM0 9.23h19v.77H0z"/><rect width="7.6" height="5.38" fill="#3c3b6e"/><rect width="7.6" height="5.38" fill="url(#usStars)"/><defs><pattern id="usStars" width="1.27" height="1.08" patternUnits="userSpaceOnUse"><circle cx=".64" cy=".27" r=".22" fill="#fff"/><circle cx="0" cy=".81" r=".22" fill="#fff"/><circle cx="1.27" cy=".81" r=".22" fill="#fff"/></pattern></defs></svg>
+        </button>
+        <button type="button" class="mitad esp activa" data-lang="es" onclick="cambiarIdioma('es')" aria-label="Español" title="Español">
+          <svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/></svg>
+        </button>
+      </div>
     </nav>
   </div>
 </header>
@@ -112,11 +126,14 @@
 
 <script>
 let idioma='es';
-function cambiarIdioma(){
-  idioma = idioma==='es' ? 'en' : 'es';
+function cambiarIdioma(forzar){
+  idioma = forzar || (idioma==='es' ? 'en' : 'es');
   document.documentElement.lang = idioma;
   document.querySelectorAll('[data-es]').forEach(el=>{
     el.textContent = el.getAttribute('data-'+idioma);
+  });
+  document.querySelectorAll('.interruptor .mitad').forEach(b=>{
+    b.classList.toggle('activa', b.dataset.lang===idioma);
   });
 }
 </script>
