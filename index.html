@@ -7,12 +7,11 @@
 <title>Catarino Construction Inc. — Professional Renovation Builder</title>
 <!--
   BORRADOR v2.1 — Sitio web de Catarino Construction Inc.
-  Actualizado la mañana del 3-dic-2026: la animación de entrada ahora sigue
-  la secuencia refinada de Victor en 3 fases (~3 s): casita de alambre azul
-  girando en 3D, se acomoda en la casita plana azul del rótulo, y los
-  elementos del logo entran en orden (Kevin Mejia, Professional Renovation
+  Actualizado el 5-dic-2026: la animación de entrada ahora usa la imagen
+  transparente de Victor (la casita en líneas blancas) girando en 3D,
+  y los datos del rótulo entran en orden (Kevin Mejia, Professional Renovation
   Builder, Fully Licensed & Insured, Catarino Construction Inc.,
-  "You say we do it!", 617-834-2749) hasta formar el logo completo.
+  "You say we do it!", 617-834-2749). Sin casita plana azul.
   sin plantilla (desde cero, modelo base de WayakBatz), contadores animados
   con números reales (322 / 220 / 26 años / 5.0 Angi), sello de Angi
   verificado (5.0, 40 reseñas, 100% 5 estrellas), animación de entrada
@@ -75,19 +74,21 @@
   footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center}
   footer a{color:#fff}
   .aviso-borrador{background:#fff3cd; color:#664d03; text-align:center; padding:8px; font-size:14px}
-  /* v2.1: entrada con casita 3D en 3 fases (CSS 3D + SVG, ~3 s, no bloquea: se quita sola o con un clic)
-     Fase 1 (0–1.2 s): casita de alambre azul girando en 3D.
-     Fase 2 (1.2–1.7 s): se acomoda dentro de la casita plana azul del rótulo.
-     Fase 3 (1.7–3.0 s): los demás elementos entran en orden hasta formar el logo completo. */
-  #intro{position:fixed; inset:0; background:var(--azul-oscuro); display:flex; align-items:center; justify-content:center; z-index:50; animation:introSale .5s ease 3.0s forwards; cursor:pointer}
-  #intro svg{width:min(340px,80vw)}
-  #intro .alambre{transform-box:fill-box; transform-origin:center; animation:gira 1.2s ease forwards}
+  /* Entrada (5-dic-2026): la casita transparente de Victor girando en 3D (CSS 3D, ~3 s, no bloquea: se quita sola o con un clic).
+     Fase 1 (0-1.2 s): la imagen transparente gira en 3D y se acomoda.
+     Fase 2 (1.7-3.0 s): los datos del rótulo entran en orden. Sin casita plana azul: el logo es la imagen tal cual. */
+  #intro{position:fixed; inset:0; background:var(--azul-oscuro); display:flex; align-items:center; justify-content:center; z-index:50; animation:introSale .5s ease 3.0s forwards; cursor:pointer; background-image:linear-gradient(rgba(63,127,184,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(63,127,184,.22) 1px, transparent 1px); background-size:45px 45px}
+  #intro .intro-centro{text-align:center; width:min(340px,80vw)}
+  #intro .intro-casa{width:100%; height:auto; display:block; animation:gira 1.2s ease forwards}
   @keyframes gira{0%{transform:perspective(600px) rotateY(180deg) rotateX(45deg) scale(.55); opacity:0}55%{opacity:1}100%{transform:perspective(600px) rotateY(0deg) rotateX(0deg) scale(1); opacity:1}}
-  #intro .plana{opacity:0; animation:aparece .5s ease 1.2s forwards}
+  #intro .intro-textos{margin-top:12px}
   #intro .elem{opacity:0; animation:sube .4s ease forwards}
-  #intro .e1{animation-delay:1.7s} #intro .e2{animation-delay:1.9s} #intro .e3{animation-delay:2.1s}
-  #intro .e4{animation-delay:2.3s} #intro .e5{animation-delay:2.5s} #intro .e6{animation-delay:2.7s}
-  @keyframes aparece{to{opacity:1}}
+  #intro .e1{animation-delay:1.7s; font-size:20px; font-weight:bold; color:#fff}
+  #intro .e2{animation-delay:1.9s; font-size:13px; letter-spacing:2px; color:#bcd6ee}
+  #intro .e3{animation-delay:2.1s; font-size:13px; color:#bcd6ee}
+  #intro .e4{animation-delay:2.3s; font-size:17px; font-weight:bold; color:#fff}
+  #intro .e5{animation-delay:2.5s; font-size:15px; font-style:italic; color:#d6e6f5}
+  #intro .e6{animation-delay:2.7s; font-size:17px; font-weight:bold; color:#fff}
   @keyframes sube{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:translateY(0)}}
   @keyframes introSale{to{opacity:0; visibility:hidden}}
   .logo{display:flex; align-items:center; gap:10px}
@@ -133,32 +134,19 @@
 </style>
 </head>
 <body>
-<!-- Entrada v2.1: casita de alambre girando en 3D, se acomoda en la casita plana azul y los elementos del logo entran en orden hasta formar el logo completo. Dura ~3 s; se quita sola o con un clic. -->
+<!-- Entrada: la casita transparente de Victor girando en 3D, luego los datos del rótulo entran en orden. Dura ~3 s; se quita sola o con un clic. -->
 <div id="intro" onclick="this.remove()" title="Entrar">
-  <svg viewBox="0 0 200 225" aria-label="Casita Catarino Construction">
-    <rect x="10" y="10" width="180" height="130" fill="none" stroke="#3f7fb8" stroke-width="1" opacity=".5"/>
-    <line x1="55" y1="10" x2="55" y2="140" stroke="#3f7fb8" stroke-width="1" opacity=".35"/><line x1="100" y1="10" x2="100" y2="140" stroke="#3f7fb8" stroke-width="1" opacity=".35"/><line x1="145" y1="10" x2="145" y2="140" stroke="#3f7fb8" stroke-width="1" opacity=".35"/>
-    <line x1="10" y1="55" x2="190" y2="55" stroke="#3f7fb8" stroke-width="1" opacity=".35"/><line x1="10" y1="100" x2="190" y2="100" stroke="#3f7fb8" stroke-width="1" opacity=".35"/>
-    <!-- Fase 1: casita de alambre girando -->
-    <g class="alambre">
-      <polygon points="100,30 165,85 35,85" fill="none" stroke="#fff" stroke-width="3"/>
-      <rect x="55" y="85" width="90" height="45" fill="none" stroke="#fff" stroke-width="3"/>
-      <rect x="88" y="100" width="24" height="30" fill="none" stroke="#fff" stroke-width="2"/>
-    </g>
-    <!-- Fase 2: casita plana azul del rótulo -->
-    <g class="plana">
-      <polygon points="100,30 165,85 35,85" fill="#145da0" stroke="#fff" stroke-width="3"/>
-      <rect x="55" y="85" width="90" height="45" fill="#145da0" stroke="#fff" stroke-width="3"/>
-      <rect x="88" y="100" width="24" height="30" fill="#fff"/>
-    </g>
-    <!-- Fase 3: elementos del logo, en orden -->
-    <text class="elem e1" x="100" y="156" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle" font-family="Arial">KEVIN MEJIA</text>
-    <text class="elem e2" x="100" y="169" fill="#bcd6ee" font-size="8" letter-spacing="1.5" text-anchor="middle" font-family="Arial">PROFESSIONAL RENOVATION BUILDER</text>
-    <text class="elem e3" x="100" y="181" fill="#bcd6ee" font-size="8" text-anchor="middle" font-family="Arial">FULLY LICENSED &amp; INSURED</text>
-    <text class="elem e4" x="100" y="195" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle" font-family="Arial">CATARINO CONSTRUCTION INC.</text>
-    <text class="elem e5" x="100" y="207" fill="#d6e6f5" font-size="9" font-style="italic" text-anchor="middle" font-family="Arial">“You say we do it!”</text>
-    <text class="elem e6" x="100" y="221" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle" font-family="Arial">617-834-2749</text>
-  </svg>
+  <div class="intro-centro">
+    <img class="intro-casa" src="fotos/logo-catarino.png" alt="Casita Catarino Construction">
+    <div class="intro-textos">
+      <div class="elem e1">KEVIN MEJIA</div>
+      <div class="elem e2">PROFESSIONAL RENOVATION BUILDER</div>
+      <div class="elem e3">FULLY LICENSED &amp; INSURED</div>
+      <div class="elem e4">CATARINO CONSTRUCTION INC.</div>
+      <div class="elem e5">“You say we do it!”</div>
+      <div class="elem e6">617-834-2749</div>
+    </div>
+  </div>
 </div>
 <div class="aviso-borrador">BORRADOR v2.2 para revisión — Catarino Construction Inc. · WayakBatz Technology</div>
 
