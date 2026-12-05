@@ -26,6 +26,8 @@
   .interruptor .mitad.activa{background:rgba(255,255,255,.16); box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
   .interruptor .mitad:not(.activa) svg{filter:grayscale(.65) brightness(.7); opacity:.7}
   .interruptor .mitad + .mitad{border-top:1px solid rgba(255,255,255,.25)}
+  .hamburguesa{display:none; background:transparent; border:2px solid rgba(255,255,255,.6); border-radius:8px; padding:8px 10px; cursor:pointer; flex:none; margin-left:auto}
+  .hamburguesa span{display:block; width:22px; height:2px; background:#fff; margin:5px 0; border-radius:2px}
   .contenido{max-width:1100px; margin:0 auto; padding:36px 20px; display:grid; grid-template-columns:1fr 300px; gap:36px}
   .migas{font-size:14px; color:#666; margin-bottom:14px} .migas a{color:var(--azul-oscuro); font-weight:bold}
   h1{color:var(--azul-oscuro); font-size:28px; line-height:1.25; margin-bottom:4px}
@@ -54,7 +56,7 @@
   .lb-next{right:16px; top:50%; transform:translateY(-50%)}
   .lb-cerrar{top:16px; right:16px; padding:8px 14px}
   .lb-contador{position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:#fff; font-weight:bold}
-  @media(max-width:640px){html{scroll-padding-top:210px} .lightbox button{padding:10px 12px; font-size:14px}}
+  @media(max-width:640px){.hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block} nav.abierto a{display:block; margin:8px 0; font-size:17px} html{scroll-padding-top:210px} .lightbox button{padding:10px 12px; font-size:14px}}
 </style>
 </head>
 <body>
@@ -81,6 +83,7 @@
       <a href="index.html#resenas" data-es="Reseñas" data-en="Reviews">Reseñas</a>
       <a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
     </nav>
+    <button class="hamburguesa" type="button" onclick="toggleMenu()" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 <div class="contenido">
@@ -137,6 +140,18 @@ function cambiarIdioma(forzar){
     b.classList.toggle('activa', b.dataset.lang===idioma);
   });
 }
+/* Menú móvil (como Calero's): el botón de las 3 rayitas abre y cierra el menú. */
+function toggleMenu(){
+  var n=document.querySelector('nav');
+  var abierto=n.classList.toggle('abierto');
+  document.querySelector('.hamburguesa').setAttribute('aria-expanded', abierto);
+}
+document.querySelectorAll('nav a').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.querySelector('nav').classList.remove('abierto');
+    document.querySelector('.hamburguesa').setAttribute('aria-expanded','false');
+  });
+});
 </script>
 
 
