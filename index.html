@@ -98,12 +98,14 @@
   .angi .estrellas{color:#e8a100; font-size:26px; letter-spacing:2px}
   .angi b{font-size:26px; color:var(--azul-oscuro)}
   .angi a{color:var(--azul); font-weight:bold}
-  .comparador{position:relative; overflow:hidden; border-radius:8px; min-height:180px; background:linear-gradient(90deg,#8a9aa8 0 50%,#dfe7ef 50% 100%)}
-  .comparador .etiqueta-antes,.comparador .etiqueta-despues{position:absolute; top:10px; background:rgba(14,61,107,.85); color:#fff; padding:4px 10px; border-radius:4px; font-size:13px; font-weight:bold}
+  .comparador{position:relative; overflow:hidden; border-radius:8px; height:340px}
+  .comparador img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+  .comparador img.antes{clip-path:inset(0 50% 0 0)}
+  .comparador .divisor{position:absolute; top:0; bottom:0; left:50%; width:3px; background:#fff; box-shadow:0 0 6px rgba(0,0,0,.6); z-index:3}
+  .comparador .etiqueta-antes,.comparador .etiqueta-despues{position:absolute; top:10px; background:rgba(14,61,107,.85); color:#fff; padding:4px 10px; border-radius:4px; font-size:13px; font-weight:bold; z-index:4}
   .comparador .etiqueta-antes{left:10px}
   .comparador .etiqueta-despues{right:10px}
-  .comparador input[type=range]{position:absolute; bottom:10px; left:10%; width:80%}
-  .comparador .nota-demo{position:absolute; bottom:44px; width:100%; text-align:center; color:#33506b; font-size:13px}
+  .comparador input[type=range]{position:absolute; bottom:10px; left:10%; width:80%; z-index:5}
   .zonas{display:flex; justify-content:center; gap:10px; flex-wrap:wrap}
   .zonas span{background:var(--azul-claro); color:var(--azul-oscuro); font-weight:bold; padding:8px 16px; border-radius:20px}
   .faq{max-width:760px; margin:0 auto; text-align:left}
@@ -119,7 +121,7 @@
   .filtros button{background:#fff; border:2px solid var(--azul); color:var(--azul-oscuro); font-weight:bold; padding:7px 14px; border-radius:20px; cursor:pointer; font-size:14px}
   .filtros button.activo{background:var(--azul); color:#fff}
   .mapa{width:100%; height:320px; border:0; border-radius:10px; margin-top:16px}
-  @media(max-width:640px){.hero h1{font-size:28px} nav a{margin-left:10px}}
+  @media(max-width:640px){.hero h1{font-size:28px} nav a{margin-left:10px} .comparador{height:240px}}
   /* Colores de texto explícitos en las cajas claras (no depender de la herencia del body). */
   .card p, .paso p, .stat span, .nosotros p, .faq p, .angi p, form label{color:#333}
 </style>
@@ -256,13 +258,16 @@
     <button data-filtro="decks" onclick="filtrarProyectos(this)">Decks</button>
     <button data-filtro="renovacion" onclick="filtrarProyectos(this)" data-es="Renovación" data-en="Renovation">Renovación</button>
   </div>
-  <!-- Comparador antes/después con deslizador (demo con las fotos pendientes: al llegar las 10 fotos reales, cada una va en un comparador igual). -->
+  <!-- Comparador antes/después FUNCIONAL (5-dic-2026, a pedido de Victor): dos fotos de las Escaleras Casa #53 para verlo trabajar; los pares antes/después reales se ponen cuando Kevin clasifique las fotos. -->
   <div class="comparador" style="margin-bottom:14px">
+    <img src="fotos/b1c21a74.jpg" alt="Escaleras Frontales · Casa #53 — terminadas">
+    <img class="antes" src="fotos/0fa06bb7.jpg" alt="Escaleras Frontales · Casa #53 — en proceso">
+    <div class="divisor"></div>
     <span class="etiqueta-antes" data-es="Antes" data-en="Before">Antes</span>
     <span class="etiqueta-despues" data-es="Después" data-en="After">Después</span>
-    <p class="nota-demo" data-es="Arrastre el control para comparar — foto real pendiente" data-en="Drag the slider to compare — real photo pending">Arrastre el control para comparar — foto real pendiente</p>
-    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+    <input type="range" min="0" max="100" value="50" oninput="moverComparador(this)" aria-label="Comparar antes y después">
   </div>
+  <p class="nota" data-es="Escaleras Frontales · Casa #53 — arrastre el control para comparar. Demo con dos fotos del terminado; los pares antes/después reales se ponen cuando Kevin clasifique las fotos." data-en="Front Stairs · House #53 — drag the slider to compare. Demo with two photos of the finished job; the real before/after pairs go in once Kevin classifies the photos.">Escaleras Frontales · Casa #53 — arrastre el control para comparar. Demo con dos fotos del terminado; los pares antes/después reales se ponen cuando Kevin clasifique las fotos.</p>
   <div class="galeria">
     <div class="foto" data-cat="banos-cocinas">Antes / Después 1 · Baños y Cocinas</div><div class="foto" data-cat="new-construction">Antes / Después 2 · New Construction</div>
     <div class="foto" data-cat="additions">Antes / Después 3 · Additions</div><div class="foto" data-cat="decks">Antes / Después 4 · Decks</div>
@@ -360,6 +365,13 @@ const obs=new IntersectionObserver((entradas)=>{
   entradas.forEach(e=>{ if(e.isIntersecting){ animarContador(e.target); obs.unobserve(e.target); } });
 },{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>obs.observe(el));
+/* Comparador antes/después: el control recorta la foto de arriba y mueve la línea. */
+function moverComparador(el){
+  const c = el.closest('.comparador');
+  const v = el.value;
+  c.querySelector('.antes').style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
+  c.querySelector('.divisor').style.left = v + '%';
+}
 /* v2.2: filtros del portafolio — muestran solo la categoría elegida (o todos). */
 function filtrarProyectos(btn){
   document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('activo'));
