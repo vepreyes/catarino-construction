@@ -20,7 +20,8 @@
   body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
   html{scroll-padding-top:165px}
   header{background:var(--azul-oscuro); color:#fff; padding:4px 20px; position:sticky; top:0; z-index:10}
-  .barra{display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
+  nav{margin-left:auto}
+  .barra{display:flex; justify-content:flex-start; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
   .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff}
   .logo img{flex:none}
   .logo .nombre{font-weight:bold; font-size:17px; letter-spacing:1px; line-height:1.2}
@@ -64,6 +65,14 @@
       <img src="fotos/logo-catarino.png" width="144" height="141" alt="Logo Catarino Construction">
       <div class="nombre">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
     </a>
+    <div class="interruptor" role="group" aria-label="Idioma / Language">
+      <button type="button" class="mitad usa" data-lang="en" onclick="cambiarIdioma('en')" aria-label="English" title="English">
+          <svg viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><path fill="#b22234" d="M0 0h19v.77H0zM0 1.54h19v.77H0zM0 3.08h19v.77H0zM0 4.62h19v.77H0zM0 6.15h19v.77H0zM0 7.69h19v.77H0zM0 9.23h19v.77H0z"/><rect width="7.6" height="5.38" fill="#3c3b6e"/><rect width="7.6" height="5.38" fill="url(#usStars)"/><defs><pattern id="usStars" width="1.27" height="1.08" patternUnits="userSpaceOnUse"><circle cx=".64" cy=".27" r=".22" fill="#fff"/><circle cx="0" cy=".81" r=".22" fill="#fff"/><circle cx="1.27" cy=".81" r=".22" fill="#fff"/></pattern></defs></svg>
+      </button>
+      <button type="button" class="mitad esp activa" data-lang="es" onclick="cambiarIdioma('es')" aria-label="Español" title="Español">
+          <svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/></svg>
+      </button>
+    </div>
     <nav>
       <a href="index.html#servicios" data-es="Servicios" data-en="Services">Servicios</a>
       <a href="index.html#nosotros" data-es="Nosotros" data-en="About Us">Nosotros</a>
@@ -71,14 +80,6 @@
       <a href="portafolio.html" data-es="Portafolio" data-en="Portfolio">Portafolio</a>
       <a href="index.html#resenas" data-es="Reseñas" data-en="Reviews">Reseñas</a>
       <a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
-            <div class="interruptor" role="group" aria-label="Idioma / Language">
-        <button type="button" class="mitad usa" data-lang="en" onclick="cambiarIdioma('en')" aria-label="English" title="English">
-          <svg viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><path fill="#b22234" d="M0 0h19v.77H0zM0 1.54h19v.77H0zM0 3.08h19v.77H0zM0 4.62h19v.77H0zM0 6.15h19v.77H0zM0 7.69h19v.77H0zM0 9.23h19v.77H0z"/><rect width="7.6" height="5.38" fill="#3c3b6e"/><rect width="7.6" height="5.38" fill="url(#usStars)"/><defs><pattern id="usStars" width="1.27" height="1.08" patternUnits="userSpaceOnUse"><circle cx=".64" cy=".27" r=".22" fill="#fff"/><circle cx="0" cy=".81" r=".22" fill="#fff"/><circle cx="1.27" cy=".81" r=".22" fill="#fff"/></pattern></defs></svg>
-        </button>
-        <button type="button" class="mitad esp activa" data-lang="es" onclick="cambiarIdioma('es')" aria-label="Español" title="Español">
-          <svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/></svg>
-        </button>
-      </div>
     </nav>
   </div>
 </header>
