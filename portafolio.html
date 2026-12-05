@@ -18,7 +18,7 @@
   *{box-sizing:border-box; margin:0; padding:0}
   body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
   html{scroll-padding-top:165px}
-  header{background:var(--azul-oscuro); color:#fff; padding:4px 20px; position:sticky; top:0; z-index:10; transition:transform .3s ease}
+  header{background:var(--azul-oscuro); color:#fff; padding:4px 20px; position:sticky; top:0; z-index:10; transition:transform .3s ease; transform:translateY(0)}
   header.escondido{transform:translateY(-110%)}
   nav{margin-left:auto}
   .barra{display:flex; justify-content:flex-start; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
@@ -226,6 +226,8 @@ document.querySelectorAll('nav a').forEach(function(a){
   }
   window.addEventListener('scroll', function(){
     var y=window.scrollY||0;
+    var nav=document.querySelector('nav');
+    if(nav && nav.classList.contains('abierto')){ refY=y; return; }
     if(Date.now()<ignorarHasta){ mostrar(); refY=y; return; }
     if(y<=0){ mostrar(); refY=0; return; }
     if(oculto){
