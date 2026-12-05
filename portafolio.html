@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio — Catarino Construction Inc.</title>
+<!--
+  PORTAFOLIO v2 — 5-dic-2026, al estilo de https://prestigecorp.com/portfolio/
+  revisado en el navegador: hero a ancho completo con borde inferior en V,
+  botón Contact Us, migas, PORTFOLIO en serif azul marino, intro a la
+  izquierda, filtros a la izquierda (ALL / categorías), tarjetas en 3
+  columnas: primero el texto (título serif, categoría, Status, ubicación)
+  y después la foto; título y foto son los enlaces, sin botón "Ver proyecto".
+  La página de cada proyecto también sigue a Prestige: sin hero, con migas,
+  H1 en mayúsculas, categoría, Status, imagen grande, barra lateral de
+  contacto y enlace al siguiente proyecto.
+-->
+<style>
+  :root{--azul:#145da0; --azul-oscuro:#0e3d6b; --gris:#333}
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
+  header{background:var(--azul-oscuro); color:#fff; padding:14px 20px; position:sticky; top:0; z-index:10}
+  .barra{display:flex; justify-content:space-between; align-items:center; max-width:1180px; margin:0 auto; flex-wrap:wrap; gap:10px}
+  .logo{font-weight:bold; font-size:17px; letter-spacing:1px} .logo span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
+  nav a{color:#fff; text-decoration:none; margin-left:18px; font-size:15px}
+  .hero{position:relative; height:420px; overflow:hidden; clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),50% 100%,0 calc(100% - 40px))}
+  .hero img{width:100%; height:100%; object-fit:cover; display:block}
+  .hero .contacto{position:absolute; left:8%; bottom:70px; background:var(--azul-oscuro); color:#fff; font-weight:bold; padding:12px 24px; border:2px solid #fff; border-radius:4px; text-decoration:none}
+  .contenido{max-width:1180px; margin:0 auto; padding:36px 20px 48px}
+  .migas{font-size:14px; color:#666} .migas a{color:var(--azul-oscuro); font-weight:bold}
+  h1{font-family:Georgia,serif; color:var(--azul-oscuro); font-size:44px; text-transform:uppercase; margin:10px 0 6px}
+  h2{color:var(--azul-oscuro); font-size:22px; margin-bottom:16px}
+  .intro{max-width:860px; text-align:left} .intro p{margin-bottom:12px}
+  .filtros{display:flex; gap:8px; flex-wrap:wrap; margin:24px 0} .filtros button{background:#fff; border:1px solid var(--azul-oscuro); color:var(--azul-oscuro); font-weight:bold; padding:8px 16px; border-radius:20px; cursor:pointer; font-size:14px; text-transform:uppercase}
+  .filtros button.activo{background:var(--azul-oscuro); color:#fff}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px}
+  .tarjeta h3{font-family:Georgia,serif; color:var(--azul-oscuro); font-size:24px; line-height:1.25} .tarjeta h3 a{color:inherit; text-decoration:none}
+  .categoria{color:var(--azul-oscuro); font-weight:bold} .categoria a{color:inherit; text-decoration:none}
+  .dato{color:#555}
+  .tarjeta img{width:100%; height:250px; object-fit:cover; display:block; margin-top:12px; clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+  .aviso-borrador{background:#fff3cd; color:#664d03; text-align:center; padding:8px; font-size:14px}
+  footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center; clip-path:polygon(0 40px,50% 0,100% 40px,100% 100%,0 100%); padding-top:70px} footer a{color:#fff}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr} h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="aviso-borrador">BORRADOR — Portafolio · Catarino Construction Inc. · WayakBatz Technology</div>
+<header><div class="barra"><div class="logo">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
+<nav><a href="index.html">Inicio</a><a href="index.html#servicios">Servicios</a><a href="portafolio.html">Portafolio</a><a href="index.html#contacto">Contacto</a></nav></div></header>
+<div class="hero"><img src="fotos/deck-01.jpg" alt="Deck en azotea terminado"><a class="contacto" href="index.html#contacto">Contact Us</a></div>
+<div class="contenido">
+  <p class="migas"><a href="index.html">Inicio</a> &raquo; Portafolio</p>
+  <h1>Portafolio</h1>
+  <h2>Explore nuestro portafolio de proyectos de renovación y construcción, hechos para durar.</h2>
+  <div class="intro">
+    <p>En Catarino Construction nos enorgullece entregar proyectos construidos con oficio, precisión y visión de largo plazo. Cada proyecto es más que construcción: es un espacio donde la gente vive, trabaja y crece.</p>
+    <p>Aquí mostramos una variedad de trabajos, desde renovación completa y baños y cocinas hasta decks y additions. Cada proyecto refleja nuestro compromiso con la calidad y con entregar el trabajo como se debe.</p>
+    <p>Abajo están algunos de nuestros proyectos más notables, cada uno un reflejo de ese compromiso.</p>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar proyectos">
+    <button class="activo" data-filtro="todos" onclick="filtrar(this)">All</button>
+    <button data-filtro="banos-cocinas" onclick="filtrar(this)">Baños y Cocinas</button>
+    <button data-filtro="decks" onclick="filtrar(this)">Decks</button>
+    <button data-filtro="additions" onclick="filtrar(this)">Additions</button>
+    <button data-filtro="renovacion" onclick="filtrar(this)">Renovación</button>
+  </div>
+  <div class="grid">
+    <article class="tarjeta" data-cat="decks">
+      <h3><a href="proyecto-deck-azotea.html">Deck en Azotea</a></h3>
+      <p class="categoria"><a href="proyecto-deck-azotea.html">Decks</a></p>
+      <p class="dato">Status: Complete</p>
+      <p class="dato">Massachusetts</p>
+      <a href="proyecto-deck-azotea.html"><img src="fotos/deck-01.jpg" alt="Deck en Azotea"></a>
+    </article>
+    <article class="tarjeta" data-cat="renovacion">
+      <h3><a href="proyecto-escaleras-53.html">Escaleras Frontales · Casa #53</a></h3>
+      <p class="categoria"><a href="proyecto-escaleras-53.html">Renovación</a></p>
+      <p class="dato">Status: Complete</p>
+      <p class="dato">Massachusetts</p>
+      <a href="proyecto-escaleras-53.html"><img src="fotos/0fa06bb7.jpg" alt="Escaleras Frontales · Casa #53"></a>
+    </article>
+    <article class="tarjeta" data-cat="banos-cocinas">
+      <h3><a href="proyecto-casa-completa.html">Casa Completa</a></h3>
+      <p class="categoria"><a href="proyecto-casa-completa.html">Renovación Completa</a></p>
+      <p class="dato">Status: Complete</p>
+      <p class="dato">Massachusetts</p>
+      <a href="proyecto-casa-completa.html"><img src="fotos/93065cf5.jpg" alt="Casa Completa"></a>
+    </article>
+    <article class="tarjeta" data-cat="renovacion">
+      <h3><a href="proyecto-builtins.html">Muebles Empotrados y Chimenea</a></h3>
+      <p class="categoria"><a href="proyecto-builtins.html">Renovación</a></p>
+      <p class="dato">Status: Complete</p>
+      <p class="dato">Massachusetts</p>
+      <a href="proyecto-builtins.html"><img src="fotos/ecf6779c.jpg" alt="Muebles Empotrados y Chimenea"></a>
+    </article>
+    <article class="tarjeta" data-cat="additions">
+      <h3><a href="proyecto-carport.html">Carport</a></h3>
+      <p class="categoria"><a href="proyecto-carport.html">Additions</a></p>
+      <p class="dato">Status: Complete</p>
+      <p class="dato">Massachusetts</p>
+      <a href="proyecto-carport.html"><img src="fotos/e2baa3f5.jpg" alt="Carport"></a>
+    </article>
+  </div>
+  <p style="margin-top:24px; font-size:14px; color:#666">Títulos y descripciones provisionales, hasta que Kevin clasifique cada proyecto. La ubicación exacta por proyecto queda pendiente de Kevin.</p>
+</div>
+<footer><p><strong>CATARINO CONSTRUCTION INC.</strong> — Professional Renovation Builder</p><p>Licencia CSL-116192 · Seguro Atlantic Casualty · Fully Licensed &amp; Insured</p><p>(617) 834-2749 · <a href="mailto:catarinoconstruction@gmail.com">catarinoconstruction@gmail.com</a></p><p style="margin-top:14px; font-size:13px">Sitio web por WayakBatz Technology</p></footer>
+<script>
+function filtrar(btn){
+  document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('activo'));
+  btn.classList.add('activo');
+  const f=btn.getAttribute('data-filtro');
+  document.querySelectorAll('.tarjeta').forEach(t=>{ t.style.display=(f==='todos'||t.getAttribute('data-cat')===f)?'':'none'; });
+}
+</script>
+</body>
+</html>

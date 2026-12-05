@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería de Proyectos — Catarino Construction Inc.</title>
+<!--
+  GALERÍA v1 — creada 5-dic-2026 a pedido de Victor:
+  la sección Antes y Después de index.html lleva un botón a esta página.
+  Cada proyecto muestra su información, una descripción breve y su galería.
+  Títulos y descripciones PROVISIONALES: Kevin los clasifica y les pone
+  el título que prefiera. No se inventan testimonios ni cifras.
+  Fotos: las 174 recibidas el 5-dic-2026 por WhatsApp; aquí solo una
+  selección de fotos terminadas. La foto del RV con la placa legible
+  NO se usa en la galería pública.
+-->
+<style>
+  :root{--azul:#145da0; --azul-oscuro:#0e3d6b; --azul-claro:#e8f1f9; --gris:#333; --gris-claro:#f4f6f8; --blanco:#fff; --dorado:#c9a227}
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
+  header{background:var(--azul-oscuro); color:#fff; padding:14px 20px; position:sticky; top:0; z-index:10}
+  .barra{display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
+  .logo{font-weight:bold; font-size:17px; letter-spacing:1px}
+  .logo span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
+  nav a{color:#fff; text-decoration:none; margin-left:18px; font-size:15px}
+  section{max-width:1100px; margin:0 auto; padding:40px 20px}
+  h1{color:var(--azul-oscuro); font-size:30px; text-align:center}
+  h2{color:var(--azul-oscuro); font-size:24px; margin-bottom:6px}
+  .subtitulo{text-align:center; color:#666; margin-bottom:28px}
+  .btn{display:inline-block; background:var(--azul); color:#fff; font-weight:bold; padding:12px 26px; border-radius:6px; text-decoration:none; margin:4px}
+  .btn.claro{background:#fff; color:var(--azul-oscuro); border:2px solid var(--azul)}
+  .centro{text-align:center}
+  .indice{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:30px}
+  .indice a{background:var(--azul-claro); color:var(--azul-oscuro); font-weight:bold; padding:8px 16px; border-radius:20px; text-decoration:none}
+  .proyecto{background:var(--gris-claro); border-radius:10px; padding:24px; margin-bottom:28px}
+  .etiqueta{font-size:12px; font-weight:bold; color:#8a6d00; text-transform:uppercase}
+  .proyecto p{margin-bottom:10px}
+  .nota{font-size:14px; color:#666}
+  .galeria{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:14px}
+  .galeria img{width:100%; height:200px; object-fit:cover; border-radius:8px; display:block}
+  .galeria figcaption{font-size:13px; color:#555; margin-top:6px}
+  .aviso-borrador{background:#fff3cd; color:#664d03; text-align:center; padding:8px; font-size:14px}
+  footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center}
+  footer a{color:#fff}
+  @media(max-width:640px){h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="aviso-borrador">BORRADOR — Galería de Proyectos · Catarino Construction Inc. · WayakBatz Technology</div>
+<header>
+  <div class="barra">
+    <div class="logo">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#proyectos">Antes y Después</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <h1>Galería de Proyectos</h1>
+  <p class="subtitulo">Cada proyecto con su información, descripción y fotos. Los títulos y descripciones son provisionales hasta que Kevin los clasifique.</p>
+  <div class="indice">
+    <a href="#deck-azotea">Deck en Azotea</a>
+    <a href="#escaleras-53">Escaleras · Casa #53</a>
+    <a href="#casa-completa">Casa Completa</a>
+    <a href="#builtins">Muebles Empotrados</a>
+    <a href="#carport">Carport</a>
+  </div>
+
+  <article class="proyecto" id="deck-azotea">
+    <span class="etiqueta">Decks · Terminado</span>
+    <h2>Deck en Azotea</h2>
+    <p><strong>Descripción:</strong> Deck terminado en azotea, piso composite color madera clara y barandal negro de metal. Al fondo se ve el puente Tobin.</p>
+    <p class="nota">Fotos del después. Si Kevin manda el antes de este mismo deck, se agrega aquí como par antes/después.</p>
+    <div class="galeria">
+      <figure><img src="fotos/deck-01.jpg" alt="Deck en azotea terminado, vista general"><figcaption>Vista general</figcaption></figure>
+      <figure><img src="fotos/deck-02.jpg" alt="Deck en azotea, piso composite y barandal negro"><figcaption>Piso y barandal</figcaption></figure>
+      <figure><img src="fotos/deck-03.jpg" alt="Deck en azotea con el puente Tobin al fondo"><figcaption>Con el puente Tobin al fondo</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proyecto" id="escaleras-53">
+    <span class="etiqueta">Renovación · Antes y Después</span>
+    <h2>Escaleras Frontales · Casa #53</h2>
+    <p><strong>Descripción:</strong> Escaleras de entrada de la casa número 53: del proceso, con la estructura de madera a la vista, al terminado con barandal blanco y peldaños de madera.</p>
+    <div class="galeria">
+      <figure><img src="fotos/0fa06bb7.jpg" alt="Escaleras frontales en proceso"><figcaption>En proceso</figcaption></figure>
+      <figure><img src="fotos/b1c21a74.jpg" alt="Escaleras frontales terminadas"><figcaption>Terminadas</figcaption></figure>
+      <figure><img src="fotos/cb523416.jpg" alt="Escaleras frontales, vista terminada"><figcaption>Vista terminada</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proyecto" id="casa-completa">
+    <span class="etiqueta">Renovación Completa · Antes y Después</span>
+    <h2>Casa Completa</h2>
+    <p><strong>Descripción:</strong> Renovación completa de una casa, de unos $650,000 según lo que contó Victor. Incluye el sótano con underpinning y fundación, la escalera de ladrillo que reemplazó a la escalera espiral, y el baño con ducha de mármol y doble vanity.</p>
+    <p class="nota">Agrupación provisional: falta que Kevin confirme si el sótano, la escalera, el baño y los muebles empotrados son de esta misma casa o de proyectos separados. Si son separados, esta página se divide en un proyecto por casa.</p>
+    <h2 style="font-size:19px; margin-top:18px">Sótano terminado</h2>
+    <div class="galeria">
+      <figure><img src="fotos/93065cf5.jpg" alt="Sótano terminado con columnas negras"><figcaption>Sótano terminado</figcaption></figure>
+      <figure><img src="fotos/6510b7c4.jpg" alt="Sótano terminado, piso de madera clara"><figcaption>Piso y columnas</figcaption></figure>
+    </div>
+    <h2 style="font-size:19px; margin-top:18px">Escalera de ladrillo</h2>
+    <div class="galeria">
+      <figure><img src="fotos/5371b9d3.jpg" alt="Escalera de ladrillo terminada"><figcaption>Escalera terminada</figcaption></figure>
+      <figure><img src="fotos/6d506bc6.jpg" alt="Escalera de ladrillo, vista desde arriba"><figcaption>Vista desde arriba</figcaption></figure>
+      <figure><img src="fotos/087f3e6d.jpg" alt="Escalera de ladrillo, detalle"><figcaption>Detalle</figcaption></figure>
+    </div>
+    <h2 style="font-size:19px; margin-top:18px">Baño terminado</h2>
+    <div class="galeria">
+      <figure><img src="fotos/00c7ed6c.jpg" alt="Baño terminado, doble vanity"><figcaption>Doble vanity</figcaption></figure>
+      <figure><img src="fotos/f2481801.jpg" alt="Baño terminado, ducha de mármol"><figcaption>Ducha de mármol</figcaption></figure>
+      <figure><img src="fotos/21b46a11.jpg" alt="Baño terminado, vista general"><figcaption>Vista general</figcaption></figure>
+      <figure><img src="fotos/a69ec79b.jpg" alt="Baño terminado, detalle de la ducha"><figcaption>Detalle de la ducha</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proyecto" id="builtins">
+    <span class="etiqueta">Renovación · Interior</span>
+    <h2>Muebles Empotrados y Chimenea</h2>
+    <p><strong>Descripción:</strong> Muebles empotrados hechos a medida, terminados en blanco con luz LED, y chimenea con mantel blanco. Fotos del proceso y del terminado.</p>
+    <div class="galeria">
+      <figure><img src="fotos/ecf6779c.jpg" alt="Muebles empotrados terminados e iluminados"><figcaption>Empotrados terminados</figcaption></figure>
+      <figure><img src="fotos/d3053446.jpg" alt="Muebles empotrados, vista amplia"><figcaption>Vista amplia</figcaption></figure>
+      <figure><img src="fotos/cc664ff5.jpg" alt="Muebles empotrados, detalle"><figcaption>Detalle</figcaption></figure>
+      <figure><img src="fotos/6fb01882.jpg" alt="Muebles empotrados con iluminación LED"><figcaption>Con luz LED</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proyecto" id="carport">
+    <span class="etiqueta">Additions · Terminado</span>
+    <h2>Carport</h2>
+    <p><strong>Descripción:</strong> Carport / techo adicional junto a la casa, con columnas blancas y vigas a la vista. Estructura en proceso y terminada.</p>
+    <p class="nota">Las fotos del RV estacionado debajo no se publican con la placa legible.</p>
+    <div class="galeria">
+      <figure><img src="fotos/e2baa3f5.jpg" alt="Carport terminado, vista general"><figcaption>Vista general</figcaption></figure>
+      <figure><img src="fotos/8b733943.jpg" alt="Carport terminado, columnas blancas"><figcaption>Columnas blancas</figcaption></figure>
+      <figure><img src="fotos/7ab17012.jpg" alt="Carport terminado, detalle del techo"><figcaption>Detalle del techo</figcaption></figure>
+      <figure><img src="fotos/a756c9b5.jpg" alt="Carport terminado"><figcaption>Terminado</figcaption></figure>
+      <figure><img src="fotos/5c32c67a.jpg" alt="Carport terminado, vista lateral"><figcaption>Vista lateral</figcaption></figure>
+    </div>
+  </article>
+
+  <div class="centro">
+    <a class="btn" href="index.html#proyectos">← Volver a Antes y Después</a>
+    <a class="btn claro" href="index.html#contacto">Pedir cotización</a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>CATARINO CONSTRUCTION INC.</strong> — Professional Renovation Builder</p>
+  <p>Licencia CSL-116192 · Seguro Atlantic Casualty · Fully Licensed &amp; Insured</p>
+  <p>(617) 834-2749 · <a href="mailto:catarinoconstruction@gmail.com">catarinoconstruction@gmail.com</a></p>
+  <p style="margin-top:14px; font-size:13px">Sitio web por WayakBatz Technology</p>
+</footer>
+</body>
+</html>
