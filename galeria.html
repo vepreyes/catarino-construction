@@ -20,8 +20,12 @@
   body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
   header{background:var(--azul-oscuro); color:#fff; padding:14px 20px; position:sticky; top:0; z-index:10}
   .barra{display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
-  .logo{font-weight:bold; font-size:17px; letter-spacing:1px}
-  .logo span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
+  .logo{display:flex; align-items:center; gap:10px}
+  .logo svg{flex:none}
+  .logo .nombre{font-weight:bold; font-size:17px; letter-spacing:1px; line-height:1.2}
+  .logo .nombre span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
+  .lang{background:#fff; color:var(--azul-oscuro); border:none; padding:6px 12px; border-radius:20px; cursor:pointer; font-weight:bold}
+  nav a:hover{text-decoration:underline}
   nav a{color:#fff; text-decoration:none; margin-left:18px; font-size:15px}
   section{max-width:1100px; margin:0 auto; padding:40px 20px}
   h1{color:var(--azul-oscuro); font-size:30px; text-align:center}
@@ -49,12 +53,28 @@
 <div class="aviso-borrador">BORRADOR — Galería de Proyectos · Catarino Construction Inc. · WayakBatz Technology</div>
 <header>
   <div class="barra">
-    <div class="logo">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
+    <div class="logo">
+      <!-- Logo recreado en vectorial desde el rótulo (rotulo-kevin-mejia.jpg): insignia en forma de casa, rejilla de plano, casita en alambre blanca. Sin el QR del rótulo: es de la compañía de los rótulos, no de Kevin. Texto corregido: "Fully Licensed & Insured". -->
+      <svg width="52" height="52" viewBox="0 0 60 60" aria-label="Logo Catarino Construction">
+        <rect x="2" y="2" width="56" height="56" fill="#145da0"/>
+        <line x1="15" y1="2" x2="15" y2="58" stroke="#3f7fb8" stroke-width="1"/><line x1="30" y1="2" x2="30" y2="58" stroke="#3f7fb8" stroke-width="1"/><line x1="45" y1="2" x2="45" y2="58" stroke="#3f7fb8" stroke-width="1"/>
+        <line x1="2" y1="15" x2="58" y2="15" stroke="#3f7fb8" stroke-width="1"/><line x1="2" y1="30" x2="58" y2="30" stroke="#3f7fb8" stroke-width="1"/><line x1="2" y1="45" x2="58" y2="45" stroke="#3f7fb8" stroke-width="1"/>
+        <polygon points="30,12 48,28 12,28" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <rect x="17" y="28" width="26" height="16" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <rect x="27" y="34" width="6" height="10" fill="#fff"/>
+      </svg>
+      <div class="nombre">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
+    </div>
     <nav>
-      <a href="index.html">Inicio</a>
-      <a href="index.html#servicios">Servicios</a>
-      <a href="index.html#proyectos">Antes y Después</a>
-      <a href="index.html#contacto">Contacto</a>
+      <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+      <a href="index.html#servicios" data-es="Servicios" data-en="Services">Servicios</a>
+      <a href="index.html#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a href="portafolio.html" data-es="Portafolio" data-en="Portfolio">Portafolio</a>
+      <a href="index.html#nosotros" data-es="Nosotros" data-en="About Us">Nosotros</a>
+      <a href="index.html#proceso" data-es="Proceso" data-en="Process">Proceso</a>
+      <a href="index.html#resenas" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+      <a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+      <button class="lang" onclick="cambiarIdioma()">EN / ES</button>
     </nav>
   </div>
 </header>
@@ -145,8 +165,8 @@
   </article>
 
   <div class="centro">
-    <a class="btn" href="index.html#proyectos">← Volver a Antes y Después</a>
-    <a class="btn claro" href="index.html#contacto">Pedir cotización</a>
+    <a class="btn" href="index.html#proyectos" data-es="← Volver a Antes y Después" data-en="← Back to Before &amp; After">← Volver a Antes y Después</a>
+    <a class="btn claro" href="index.html#contacto" data-es="Pedir cotización" data-en="Get a Quote">Pedir cotización</a>
   </div>
 </section>
 
@@ -156,5 +176,16 @@
   <p>(617) 834-2749 · <a href="mailto:catarinoconstruction@gmail.com">catarinoconstruction@gmail.com</a></p>
   <p style="margin-top:14px; font-size:13px">Sitio web por WayakBatz Technology</p>
 </footer>
+
+<script>
+let idioma='es';
+function cambiarIdioma(){
+  idioma = idioma==='es' ? 'en' : 'es';
+  document.documentElement.lang = idioma;
+  document.querySelectorAll('[data-es]').forEach(el=>{
+    el.textContent = el.getAttribute('data-'+idioma);
+  });
+}
+</script>
 </body>
 </html>

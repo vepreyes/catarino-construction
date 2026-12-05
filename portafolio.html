@@ -5,107 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portafolio — Catarino Construction Inc.</title>
 <!--
-  PORTAFOLIO v2 — 5-dic-2026, al estilo de https://prestigecorp.com/portfolio/
-  revisado en el navegador: hero a ancho completo con borde inferior en V,
-  botón Contact Us, migas, PORTFOLIO en serif azul marino, intro a la
-  izquierda, filtros a la izquierda (ALL / categorías), tarjetas en 3
-  columnas: primero el texto (título serif, categoría, Status, ubicación)
-  y después la foto; título y foto son los enlaces, sin botón "Ver proyecto".
-  La página de cada proyecto también sigue a Prestige: sin hero, con migas,
-  H1 en mayúsculas, categoría, Status, imagen grande, barra lateral de
-  contacto y enlace al siguiente proyecto.
+  PORTAFOLIO v3 — 5-dic-2026, unificado con el estilo del sitio (a pedido de Victor:
+  el Portafolio parecía un sitio externo por el estilo Prestige — serif Georgia,
+  "Contact Us", "Status: Complete"). Ahora: misma letra Arial, mismo encabezado con
+  logo y botón EN/ES, mismo pie, hero con la foto del deck y el degradado azul del
+  sitio, tarjetas como las del inicio, todo en español con versión en inglés.
+  Títulos y descripciones provisionales hasta que Kevin clasifique cada proyecto.
 -->
 <style>
-  :root{--azul:#145da0; --azul-oscuro:#0e3d6b; --gris:#333}
+  :root{--azul:#145da0; --azul-oscuro:#0e3d6b; --azul-claro:#e8f1f9; --gris:#333; --gris-claro:#f4f6f8; --blanco:#fff; --dorado:#c9a227}
   *{box-sizing:border-box; margin:0; padding:0}
   body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
   header{background:var(--azul-oscuro); color:#fff; padding:14px 20px; position:sticky; top:0; z-index:10}
-  .barra{display:flex; justify-content:space-between; align-items:center; max-width:1180px; margin:0 auto; flex-wrap:wrap; gap:10px}
-  .logo{font-weight:bold; font-size:17px; letter-spacing:1px} .logo span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
+  .barra{display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
+  .logo{display:flex; align-items:center; gap:10px}
+  .logo svg{flex:none}
+  .logo .nombre{font-weight:bold; font-size:17px; letter-spacing:1px; line-height:1.2}
+  .logo .nombre span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
   nav a{color:#fff; text-decoration:none; margin-left:18px; font-size:15px}
-  .hero{position:relative; height:420px; overflow:hidden; clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),50% 100%,0 calc(100% - 40px))}
-  .hero img{width:100%; height:100%; object-fit:cover; display:block}
-  .hero .contacto{position:absolute; left:8%; bottom:70px; background:var(--azul-oscuro); color:#fff; font-weight:bold; padding:12px 24px; border:2px solid #fff; border-radius:4px; text-decoration:none}
-  .contenido{max-width:1180px; margin:0 auto; padding:36px 20px 48px}
-  .migas{font-size:14px; color:#666} .migas a{color:var(--azul-oscuro); font-weight:bold}
-  h1{font-family:Georgia,serif; color:var(--azul-oscuro); font-size:44px; text-transform:uppercase; margin:10px 0 6px}
-  h2{color:var(--azul-oscuro); font-size:22px; margin-bottom:16px}
-  .intro{max-width:860px; text-align:left} .intro p{margin-bottom:12px}
-  .filtros{display:flex; gap:8px; flex-wrap:wrap; margin:24px 0} .filtros button{background:#fff; border:1px solid var(--azul-oscuro); color:var(--azul-oscuro); font-weight:bold; padding:8px 16px; border-radius:20px; cursor:pointer; font-size:14px; text-transform:uppercase}
-  .filtros button.activo{background:var(--azul-oscuro); color:#fff}
-  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px}
-  .tarjeta h3{font-family:Georgia,serif; color:var(--azul-oscuro); font-size:24px; line-height:1.25} .tarjeta h3 a{color:inherit; text-decoration:none}
-  .categoria{color:var(--azul-oscuro); font-weight:bold} .categoria a{color:inherit; text-decoration:none}
+  nav a:hover{text-decoration:underline}
+  .lang{background:#fff; color:var(--azul-oscuro); border:none; padding:6px 12px; border-radius:20px; cursor:pointer; font-weight:bold}
+  .hero{background:linear-gradient(160deg,rgba(20,93,160,.88) 0%,rgba(14,61,107,.88) 100%), url("fotos/deck-01.jpg") center/cover; color:#fff; text-align:center; padding:64px 20px}
+  .hero h1{font-size:38px; margin-bottom:10px}
+  .hero p.lema{font-size:22px; font-style:italic; color:#d6e6f5}
+  .hero p.sub{max-width:640px; margin:16px auto 24px}
+  .btn{display:inline-block; background:#fff; color:var(--azul-oscuro); font-weight:bold; padding:12px 26px; border-radius:6px; text-decoration:none; margin:4px}
+  .btn.wa{background:#25d366; color:#fff}
+  section{max-width:1100px; margin:0 auto; padding:48px 20px}
+  h2{color:var(--azul-oscuro); font-size:28px; margin-bottom:6px; text-align:center}
+  .subtitulo{text-align:center; color:#666; margin-bottom:28px}
+  .intro{max-width:860px; margin:0 auto 8px; text-align:left}
+  .intro p{margin-bottom:12px}
+  .filtros{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:24px 0 18px}
+  .filtros button{background:#fff; border:2px solid var(--azul); color:var(--azul-oscuro); font-weight:bold; padding:7px 14px; border-radius:20px; cursor:pointer; font-size:14px}
+  .filtros button.activo{background:var(--azul); color:#fff}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+  .tarjeta{background:var(--gris-claro); border-top:4px solid var(--azul); border-radius:8px; padding:22px}
+  .tarjeta h3{color:var(--azul-oscuro); margin-bottom:8px; font-size:19px}
+  .tarjeta h3 a{color:inherit; text-decoration:none}
+  .categoria{color:var(--azul-oscuro); font-weight:bold}
+  .categoria a{color:inherit; text-decoration:none}
   .dato{color:#555}
-  .tarjeta img{width:100%; height:250px; object-fit:cover; display:block; margin-top:12px; clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+  .tarjeta img{width:100%; height:220px; object-fit:cover; display:block; margin-top:12px; border-radius:8px}
+  .nota{text-align:center; font-size:14px; color:#666; margin-top:24px}
+  .migas{font-size:14px; color:#666; margin-bottom:14px} .migas a{color:var(--azul-oscuro); font-weight:bold}
   .aviso-borrador{background:#fff3cd; color:#664d03; text-align:center; padding:8px; font-size:14px}
-  footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center; clip-path:polygon(0 40px,50% 0,100% 40px,100% 100%,0 100%); padding-top:70px} footer a{color:#fff}
-  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:600px){.grid{grid-template-columns:1fr} h1{font-size:32px}}
+  footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center}
+  footer a{color:#fff}
+  @media(max-width:640px){.hero h1{font-size:28px} nav a{margin-left:10px}}
+
 </style>
 </head>
 <body>
-<div class="aviso-borrador">BORRADOR — Portafolio · Catarino Construction Inc. · WayakBatz Technology</div>
-<header><div class="barra"><div class="logo">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
-<nav><a href="index.html">Inicio</a><a href="index.html#servicios">Servicios</a><a href="portafolio.html">Portafolio</a><a href="index.html#contacto">Contacto</a></nav></div></header>
-<div class="hero"><img src="fotos/deck-01.jpg" alt="Deck en azotea terminado"><a class="contacto" href="index.html#contacto">Contact Us</a></div>
-<div class="contenido">
-  <p class="migas"><a href="index.html">Inicio</a> &raquo; Portafolio</p>
-  <h1>Portafolio</h1>
-  <h2>Explore nuestro portafolio de proyectos de renovación y construcción, hechos para durar.</h2>
+<div class="aviso-borrador">BORRADOR v3 — Portafolio · Catarino Construction Inc. · WayakBatz Technology</div>
+<header>
+  <div class="barra">
+    <div class="logo">
+      <!-- Logo recreado en vectorial desde el rótulo (rotulo-kevin-mejia.jpg): insignia en forma de casa, rejilla de plano, casita en alambre blanca. Sin el QR del rótulo: es de la compañía de los rótulos, no de Kevin. Texto corregido: "Fully Licensed & Insured". -->
+      <svg width="52" height="52" viewBox="0 0 60 60" aria-label="Logo Catarino Construction">
+        <rect x="2" y="2" width="56" height="56" fill="#145da0"/>
+        <line x1="15" y1="2" x2="15" y2="58" stroke="#3f7fb8" stroke-width="1"/><line x1="30" y1="2" x2="30" y2="58" stroke="#3f7fb8" stroke-width="1"/><line x1="45" y1="2" x2="45" y2="58" stroke="#3f7fb8" stroke-width="1"/>
+        <line x1="2" y1="15" x2="58" y2="15" stroke="#3f7fb8" stroke-width="1"/><line x1="2" y1="30" x2="58" y2="30" stroke="#3f7fb8" stroke-width="1"/><line x1="2" y1="45" x2="58" y2="45" stroke="#3f7fb8" stroke-width="1"/>
+        <polygon points="30,12 48,28 12,28" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <rect x="17" y="28" width="26" height="16" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <rect x="27" y="34" width="6" height="10" fill="#fff"/>
+      </svg>
+      <div class="nombre">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
+    </div>
+    <nav>
+      <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+      <a href="index.html#servicios" data-es="Servicios" data-en="Services">Servicios</a>
+      <a href="index.html#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a href="portafolio.html" data-es="Portafolio" data-en="Portfolio">Portafolio</a>
+      <a href="index.html#nosotros" data-es="Nosotros" data-en="About Us">Nosotros</a>
+      <a href="index.html#proceso" data-es="Proceso" data-en="Process">Proceso</a>
+      <a href="index.html#resenas" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+      <a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+      <button class="lang" onclick="cambiarIdioma()">EN / ES</button>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <h1 data-es="Portafolio" data-en="Portfolio">Portafolio</h1>
+  <p class="lema" data-es="Proyectos construidos con oficio" data-en="Projects built with craft">Proyectos construidos con oficio</p>
+  <p class="sub" data-es="Renovación completa, baños y cocinas, decks y additions en Massachusetts — hechos para durar." data-en="Full renovation, bathrooms and kitchens, decks and additions in Massachusetts — built to last.">Renovación completa, baños y cocinas, decks y additions en Massachusetts — hechos para durar.</p>
+  <a class="btn" href="index.html#contacto" data-es="Pedir cotización" data-en="Get a Quote">Pedir cotización</a>
+  <a class="btn wa" href="https://wa.me/16178342749">WhatsApp</a>
+</section>
+<section>
+  <p class="migas"><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a> &raquo; <span data-es="Portafolio" data-en="Portfolio">Portafolio</span></p>
+  <h2 data-es="Nuestros proyectos" data-en="Our Projects">Nuestros proyectos</h2>
+  <p class="subtitulo" data-es="Explore nuestro portafolio de proyectos de renovación y construcción, hechos para durar." data-en="Explore our portfolio of renovation and construction projects, built to last.">Explore nuestro portafolio de proyectos de renovación y construcción, hechos para durar.</p>
   <div class="intro">
-    <p>En Catarino Construction nos enorgullece entregar proyectos construidos con oficio, precisión y visión de largo plazo. Cada proyecto es más que construcción: es un espacio donde la gente vive, trabaja y crece.</p>
-    <p>Aquí mostramos una variedad de trabajos, desde renovación completa y baños y cocinas hasta decks y additions. Cada proyecto refleja nuestro compromiso con la calidad y con entregar el trabajo como se debe.</p>
-    <p>Abajo están algunos de nuestros proyectos más notables, cada uno un reflejo de ese compromiso.</p>
+    <p data-es="En Catarino Construction nos enorgullece entregar proyectos construidos con oficio, precisión y visión de largo plazo. Cada proyecto es más que construcción: es un espacio donde la gente vive, trabaja y crece." data-en="At Catarino Construction we take pride in delivering projects built with craft, precision and a long-term vision. Each project is more than construction: it is a space where people live, work and grow.">En Catarino Construction nos enorgullece entregar proyectos construidos con oficio, precisión y visión de largo plazo. Cada proyecto es más que construcción: es un espacio donde la gente vive, trabaja y crece.</p>
+    <p data-es="Aquí mostramos una variedad de trabajos, desde renovación completa y baños y cocinas hasta decks y additions. Cada proyecto refleja nuestro compromiso con la calidad y con entregar el trabajo como se debe." data-en="Here we show a variety of jobs, from full renovation and bathrooms and kitchens to decks and additions. Each project reflects our commitment to quality and to delivering the work as it should be.">Aquí mostramos una variedad de trabajos, desde renovación completa y baños y cocinas hasta decks y additions. Cada proyecto refleja nuestro compromiso con la calidad y con entregar el trabajo como se debe.</p>
   </div>
   <div class="filtros" role="group" aria-label="Filtrar proyectos">
-    <button class="activo" data-filtro="todos" onclick="filtrar(this)">All</button>
-    <button data-filtro="banos-cocinas" onclick="filtrar(this)">Baños y Cocinas</button>
+    <button class="activo" data-filtro="todos" onclick="filtrar(this)" data-es="Todos" data-en="All">Todos</button>
+    <button data-filtro="banos-cocinas" onclick="filtrar(this)" data-es="Baños y Cocinas" data-en="Bathrooms &amp; Kitchens">Baños y Cocinas</button>
     <button data-filtro="decks" onclick="filtrar(this)">Decks</button>
     <button data-filtro="additions" onclick="filtrar(this)">Additions</button>
-    <button data-filtro="renovacion" onclick="filtrar(this)">Renovación</button>
+    <button data-filtro="renovacion" onclick="filtrar(this)" data-es="Renovación" data-en="Renovation">Renovación</button>
   </div>
   <div class="grid">
     <article class="tarjeta" data-cat="decks">
       <h3><a href="proyecto-deck-azotea.html">Deck en Azotea</a></h3>
-      <p class="categoria"><a href="proyecto-deck-azotea.html">Decks</a></p>
-      <p class="dato">Status: Complete</p>
-      <p class="dato">Massachusetts</p>
+      <p class="categoria"><a href="proyecto-deck-azotea.html" data-es="Decks" data-en="Decks">Decks</a></p>
+      <p class="dato"><span data-es="Estado: Terminado" data-en="Status: Complete">Estado: Terminado</span> · Massachusetts</p>
       <a href="proyecto-deck-azotea.html"><img src="fotos/deck-01.jpg" alt="Deck en Azotea"></a>
     </article>
     <article class="tarjeta" data-cat="renovacion">
       <h3><a href="proyecto-escaleras-53.html">Escaleras Frontales · Casa #53</a></h3>
-      <p class="categoria"><a href="proyecto-escaleras-53.html">Renovación</a></p>
-      <p class="dato">Status: Complete</p>
-      <p class="dato">Massachusetts</p>
+      <p class="categoria"><a href="proyecto-escaleras-53.html" data-es="Renovación" data-en="Renovation">Renovación</a></p>
+      <p class="dato"><span data-es="Estado: Terminado" data-en="Status: Complete">Estado: Terminado</span> · Massachusetts</p>
       <a href="proyecto-escaleras-53.html"><img src="fotos/0fa06bb7.jpg" alt="Escaleras Frontales · Casa #53"></a>
     </article>
     <article class="tarjeta" data-cat="banos-cocinas">
       <h3><a href="proyecto-casa-completa.html">Casa Completa</a></h3>
-      <p class="categoria"><a href="proyecto-casa-completa.html">Renovación Completa</a></p>
-      <p class="dato">Status: Complete</p>
-      <p class="dato">Massachusetts</p>
+      <p class="categoria"><a href="proyecto-casa-completa.html" data-es="Renovación Completa" data-en="Full Renovation">Renovación Completa</a></p>
+      <p class="dato"><span data-es="Estado: Terminado" data-en="Status: Complete">Estado: Terminado</span> · Massachusetts</p>
       <a href="proyecto-casa-completa.html"><img src="fotos/93065cf5.jpg" alt="Casa Completa"></a>
     </article>
     <article class="tarjeta" data-cat="renovacion">
       <h3><a href="proyecto-builtins.html">Muebles Empotrados y Chimenea</a></h3>
-      <p class="categoria"><a href="proyecto-builtins.html">Renovación</a></p>
-      <p class="dato">Status: Complete</p>
-      <p class="dato">Massachusetts</p>
+      <p class="categoria"><a href="proyecto-builtins.html" data-es="Renovación" data-en="Renovation">Renovación</a></p>
+      <p class="dato"><span data-es="Estado: Terminado" data-en="Status: Complete">Estado: Terminado</span> · Massachusetts</p>
       <a href="proyecto-builtins.html"><img src="fotos/ecf6779c.jpg" alt="Muebles Empotrados y Chimenea"></a>
     </article>
     <article class="tarjeta" data-cat="additions">
       <h3><a href="proyecto-carport.html">Carport</a></h3>
-      <p class="categoria"><a href="proyecto-carport.html">Additions</a></p>
-      <p class="dato">Status: Complete</p>
-      <p class="dato">Massachusetts</p>
+      <p class="categoria"><a href="proyecto-carport.html" data-es="Additions" data-en="Additions">Additions</a></p>
+      <p class="dato"><span data-es="Estado: Terminado" data-en="Status: Complete">Estado: Terminado</span> · Massachusetts</p>
       <a href="proyecto-carport.html"><img src="fotos/e2baa3f5.jpg" alt="Carport"></a>
     </article>
   </div>
-  <p style="margin-top:24px; font-size:14px; color:#666">Títulos y descripciones provisionales, hasta que Kevin clasifique cada proyecto. La ubicación exacta por proyecto queda pendiente de Kevin.</p>
-</div>
-<footer><p><strong>CATARINO CONSTRUCTION INC.</strong> — Professional Renovation Builder</p><p>Licencia CSL-116192 · Seguro Atlantic Casualty · Fully Licensed &amp; Insured</p><p>(617) 834-2749 · <a href="mailto:catarinoconstruction@gmail.com">catarinoconstruction@gmail.com</a></p><p style="margin-top:14px; font-size:13px">Sitio web por WayakBatz Technology</p></footer>
+  <p class="nota" data-es="Títulos y descripciones provisionales, hasta que Kevin clasifique cada proyecto. La ubicación exacta por proyecto queda pendiente de Kevin." data-en="Provisional titles and descriptions, until Kevin classifies each project. The exact location per project is pending from Kevin.">Títulos y descripciones provisionales, hasta que Kevin clasifique cada proyecto. La ubicación exacta por proyecto queda pendiente de Kevin.</p>
+</section>
+
+<footer>
+  <p><strong>CATARINO CONSTRUCTION INC.</strong> — Professional Renovation Builder</p>
+  <p data-es="Licencia CSL-116192 · Seguro Atlantic Casualty · Fully Licensed &amp; Insured" data-en="License CSL-116192 · Atlantic Casualty Insurance · Fully Licensed &amp; Insured">Licencia CSL-116192 · Seguro Atlantic Casualty · Fully Licensed &amp; Insured</p>
+  <p>★★★★★ 5.0 en Angi · 40 reseñas · <a href="https://www.angi.com/companylist/us/ma/malden/catarino-construction-reviews-9099152.htm" target="_blank" rel="noopener">angi.com — Catarino Construction</a></p>
+  <p>(617) 834-2749 · <a href="mailto:catarinoconstruction@gmail.com">catarinoconstruction@gmail.com</a></p>
+  <p style="margin-top:14px; font-size:13px" data-es="Sitio web por WayakBatz Technology" data-en="Website by WayakBatz Technology">Sitio web por WayakBatz Technology</p>
+</footer>
+
 <script>
+let idioma='es';
+function cambiarIdioma(){
+  idioma = idioma==='es' ? 'en' : 'es';
+  document.documentElement.lang = idioma;
+  document.querySelectorAll('[data-es]').forEach(el=>{
+    el.textContent = el.getAttribute('data-'+idioma);
+  });
+}
 function filtrar(btn){
   document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('activo'));
   btn.classList.add('activo');
