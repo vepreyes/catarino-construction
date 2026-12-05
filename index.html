@@ -52,7 +52,10 @@
   .interruptor .mitad + .mitad{border-top:1px solid rgba(255,255,255,.25)}
   .lema-movil{display:none}
   .hamburguesa{display:none; background:transparent; border:2px solid rgba(255,255,255,.6); border-radius:8px; padding:8px 10px; cursor:pointer; flex:none; margin-left:auto}
-  .hamburguesa span{display:block; width:22px; height:2px; background:#fff; margin:5px 0; border-radius:2px}
+  .hamburguesa span{display:block; width:22px; height:2px; background:#fff; margin:5px 0; border-radius:2px; transition:transform .25s ease, opacity .2s ease}
+  .hamburguesa.abierta span:nth-child(1){transform:translateY(12px) rotate(45deg)}
+  .hamburguesa.abierta span:nth-child(2){opacity:0}
+  .hamburguesa.abierta span:nth-child(3){transform:translateY(-12px) rotate(-45deg)}
   .hero{background:linear-gradient(160deg,var(--azul) 0%,var(--azul-oscuro) 100%); color:#fff; text-align:center; padding:64px 20px}
   .hero h1{font-size:38px; margin-bottom:10px}
   .hero p.lema{font-size:22px; font-style:italic; color:#d6e6f5}
@@ -139,7 +142,7 @@
   .filtros button{background:#fff; border:2px solid var(--azul); color:var(--azul-oscuro); font-weight:bold; padding:7px 14px; border-radius:20px; cursor:pointer; font-size:14px}
   .filtros button.activo{background:var(--azul); color:#fff}
   .mapa{width:100%; height:320px; border:0; border-radius:10px; margin-top:16px}
-  @media(max-width:640px){.hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block} nav.abierto a{display:block; margin:8px 0; font-size:17px} html{scroll-padding-top:230px} .hero h1{font-size:28px} nav a{margin-left:10px} .comparador{height:240px}}
+  @media(max-width:640px){.hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:230px} .hero h1{font-size:28px} nav a{margin-left:10px} .comparador{height:240px}}
   /* Colores de texto explícitos en las cajas claras (no depender de la herencia del body). */
   .card p, .paso p, .stat span, .nosotros p, .faq p, .angi p, form label{color:#333}
 </style>
@@ -363,14 +366,47 @@ function cambiarIdioma(forzar){
 function toggleMenu(){
   var n=document.querySelector('nav');
   var abierto=n.classList.toggle('abierto');
-  document.querySelector('.hamburguesa').setAttribute('aria-expanded', abierto);
+  var b=document.querySelector('.hamburguesa');
+  b.classList.toggle('abierta', abierto);
+  b.setAttribute('aria-expanded', abierto);
 }
 document.querySelectorAll('nav a').forEach(function(a){
   a.addEventListener('click', function(){
     document.querySelector('nav').classList.remove('abierto');
-    document.querySelector('.hamburguesa').setAttribute('aria-expanded','false');
+    var b=document.querySelector('.hamburguesa');
+    b.classList.remove('abierta');
+    b.setAttribute('aria-expanded','false');
   });
 });
+/* Selección por arrastre en el menú móvil: se mantiene presionado, se desliza el dedo por las opciones y al soltar se abre la que quedó bajo el dedo. */
+(function(){
+  var nav=document.querySelector('nav');
+  var actual=null, arrastrando=false;
+  function resaltar(a){
+    if(actual===a) return;
+    if(actual) actual.classList.remove('tocado');
+    actual=a;
+    if(actual) actual.classList.add('tocado');
+  }
+  nav.addEventListener('touchstart', function(e){
+    var a=e.target.closest('a');
+    if(a){ arrastrando=true; resaltar(a); }
+  }, {passive:true});
+  nav.addEventListener('touchmove', function(e){
+    if(!arrastrando) return;
+    e.preventDefault();
+    var t=e.touches[0];
+    var el=document.elementFromPoint(t.clientX, t.clientY);
+    var a=el && el.closest ? el.closest('a') : null;
+    resaltar(a && nav.contains(a) ? a : null);
+  }, {passive:false});
+  nav.addEventListener('touchend', function(e){
+    if(!arrastrando) return;
+    arrastrando=false;
+    if(actual){ e.preventDefault(); var a=actual; resaltar(null); a.click(); }
+  });
+  nav.addEventListener('touchcancel', function(){ arrastrando=false; resaltar(null); });
+})();
 /* Contadores animados: suben cuando el visitante baja hasta las cifras (solo números reales de Kevin). */
 function animarContador(el){
   const meta=parseFloat(el.getAttribute('data-count'));
