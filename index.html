@@ -91,7 +91,7 @@
   #intro .e6{animation-delay:2.7s; font-size:17px; font-weight:bold; color:#fff}
   @keyframes sube{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:translateY(0)}}
   @keyframes introSale{to{opacity:0; visibility:hidden}}
-  .logo{display:flex; align-items:center; gap:10px}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff}
   .logo img{flex:none}
   .logo .nombre{font-weight:bold; font-size:17px; letter-spacing:1px; line-height:1.2}
   .logo .nombre span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
@@ -151,13 +151,13 @@
 <script>if(location.hash){var i=document.getElementById('intro'); if(i) i.remove();}</script>
 <div class="aviso-borrador">BORRADOR v2.2 para revisión — Catarino Construction Inc. · WayakBatz Technology</div>
 
-<header>
+<header id="inicio">
   <div class="barra">
-    <div class="logo">
+    <a class="logo" href="#inicio">
       <!-- Logo de Catarino (5-dic-2026): la imagen de Victor tal cual, la casita en líneas blancas con transparencia (fotos/logo-catarino.png), sobre el azul del encabezado. Sin editar. -->
       <img src="fotos/logo-catarino.png" width="144" height="141" alt="Logo Catarino Construction">
       <div class="nombre">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
-    </div>
+    </a>
     <nav>
       <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
       <a href="portafolio.html" data-es="Portafolio" data-en="Portfolio">Portafolio</a>
