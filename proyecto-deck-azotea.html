@@ -9,7 +9,8 @@
   *{box-sizing:border-box; margin:0; padding:0}
   body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
   html{scroll-padding-top:165px}
-  header{background:var(--azul-oscuro); color:#fff; padding:4px 20px; position:sticky; top:0; z-index:10}
+  header{background:var(--azul-oscuro); color:#fff; padding:4px 20px; position:sticky; top:0; z-index:10; transition:transform .3s ease}
+  header.escondido{transform:translateY(-110%)}
   nav{margin-left:auto}
   .barra{display:flex; justify-content:flex-start; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
   .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff}
@@ -186,6 +187,26 @@ document.querySelectorAll('nav a').forEach(function(a){
     if(actual){ e.preventDefault(); var a=actual; resaltar(null); a.click(); }
   });
   nav.addEventListener('touchcancel', function(){ arrastrando=false; resaltar(null); });
+})();
+/* Encabezado que se esconde al bajar a leer y vuelve al subir (para ganar espacio). */
+(function(){
+  var header=document.querySelector('header');
+  var refY=window.scrollY||0, oculto=false;
+  function mostrar(){ header.classList.remove('escondido'); oculto=false; }
+  function esconder(){
+    header.classList.add('escondido'); oculto=true;
+    var n=document.querySelector('nav');
+    if(n){ n.classList.remove('abierto'); }
+    var b=document.querySelector('.hamburguesa');
+    if(b){ b.classList.remove('abierta'); b.setAttribute('aria-expanded','false'); }
+  }
+  window.addEventListener('scroll', function(){
+    var y=window.scrollY||0;
+    if(y<=0){ mostrar(); refY=0; return; }
+    if(!oculto && y>refY+40){ esconder(); refY=y; }
+    else if(oculto && y<refY-40){ mostrar(); refY=y; }
+    else if(!oculto){ refY=Math.min(refY,y); }
+  }, {passive:true});
 })();
 </script>
 
