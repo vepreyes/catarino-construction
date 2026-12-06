@@ -130,8 +130,9 @@
   .angi img.sello{width:170px; max-width:60%; display:block; margin:14px auto 0}
   #resenas .cards .estrellas{color:#e8a100; font-size:20px; letter-spacing:2px; margin-bottom:8px}
   #resenas .cards .autor{display:block; margin-top:12px; color:var(--azul-oscuro); font-weight:bold}
-  .comparador{position:relative; overflow:hidden; border-radius:8px; height:340px}
-  .comparador img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+  .comparador{position:relative; overflow:hidden; border-radius:8px; height:520px; background:#0a2f52}
+  .comparador.vertical{max-width:460px; margin-left:auto; margin-right:auto; height:620px}
+  .comparador img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; background:#0a2f52}
   .comparador img.antes{clip-path:inset(0 50% 0 0)}
   .comparador .divisor{position:absolute; top:0; bottom:0; left:50%; width:3px; background:#fff; box-shadow:0 0 6px rgba(0,0,0,.6); z-index:3}
   .comparador .etiqueta-antes,.comparador .etiqueta-despues{position:absolute; top:10px; background:rgba(14,61,107,.85); color:#fff; padding:4px 10px; border-radius:4px; font-size:13px; font-weight:bold; z-index:4}
@@ -158,7 +159,7 @@
   .filtros button{background:#fff; border:2px solid var(--azul); color:var(--azul-oscuro); font-weight:bold; padding:7px 14px; border-radius:20px; cursor:pointer; font-size:14px}
   .filtros button.activo{background:var(--azul); color:#fff}
   .mapa{width:100%; height:320px; border:0; border-radius:10px; margin-top:16px}
-  @media(max-width:640px){.logo-pie{width:150px} .logo img{width:150px} .llamar-fijo{display:flex} header.escondido{transform:translateY(-110%)} .hero p.lema{display:none} .hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block; background:var(--azul); border-radius:0 0 10px 10px; padding:6px 12px 12px} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:185px} .hero h1{font-size:28px} nav a{margin-left:10px} .comparador{height:240px}}
+  @media(max-width:640px){.logo-pie{width:150px} .logo img{width:150px} .llamar-fijo{display:flex} header.escondido{transform:translateY(-110%)} .hero p.lema{display:none} .hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block; background:var(--azul); border-radius:0 0 10px 10px; padding:6px 12px 12px} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:185px} .hero h1{font-size:28px} nav a{margin-left:10px} .comparador{height:420px} .comparador.vertical{height:540px}}
   /* Colores de texto explícitos en las cajas claras (no depender de la herencia del body). */
   .card p, .paso p, .stat span, .nosotros p, .faq p, .angi p, form label{color:#333}
 </style>
@@ -293,8 +294,8 @@
     <input type="range" min="0" max="100" value="50" oninput="moverComparador(this)" aria-label="Comparar antes y después">
   </div>
   <p class="nota" data-es="Escaleras Frontales · Casa #53 — arrastre el control para comparar el antes (largueros pelados) con el después (terminadas). Mismo lugar, el ángulo está un poco corrido." data-en="Front Stairs · House #53 — drag the slider to compare the before (bare stringers) with the after (finished). Same spot, the angle is slightly shifted.">Escaleras Frontales · Casa #53 — arrastre el control para comparar el antes (largueros pelados) con el después (terminadas). Mismo lugar, el ángulo está un poco corrido.</p>
-  <!-- Comparador antes/después #2 (5-dic-2026, pedido de Victor): Entrada al sótano, Casa Completa — antes en proceso, después terminada. Mismo lugar, mismo camino de ladrillo. -->
-  <div class="comparador" style="margin-bottom:14px">
+  <!-- Comparador antes/después #2 (5-dic-2026, pedido de Victor): Entrada al sótano — antes en proceso, después terminada. Mismo lugar, mismo camino de ladrillo. -->
+  <div class="comparador vertical" style="margin-bottom:14px">
     <img src="fotos/entrada-sotano-despues.jpg" alt="Entrada al sótano — terminada">
     <img class="antes" src="fotos/entrada-sotano-antes.jpg" alt="Entrada al sótano — en proceso, antes">
     <div class="divisor"></div>
