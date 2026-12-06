@@ -256,6 +256,20 @@ document.querySelectorAll('nav a').forEach(function(a){
     if(e.key==='ArrowRight') mostrar(i+1);
     if(e.key==='Escape') cerrar();
   });
+  /* Gestos en móvil (pedido de Victor, 6-dic-2026): deslizar el dedo a la izquierda o derecha cambia de foto. */
+  var toqueX = 0, toqueY = 0;
+  caja.addEventListener('touchstart', function(e){
+    var t = e.changedTouches[0];
+    toqueX = t.clientX; toqueY = t.clientY;
+  }, {passive:true});
+  caja.addEventListener('touchend', function(e){
+    if(!caja.classList.contains('abierto')) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - toqueX, dy = t.clientY - toqueY;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){
+      if(dx < 0) mostrar(i+1); else mostrar(i-1);
+    }
+  }, {passive:true});
 })();
 </script>
 
