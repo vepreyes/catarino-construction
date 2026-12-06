@@ -104,10 +104,10 @@
   /* Entrada (5-dic-2026): la casita transparente de Victor girando en 3D (CSS 3D, ~3 s, no bloquea: se quita sola o con un clic).
      Fase 1 (0-1.2 s): la imagen transparente gira en 3D y se acomoda.
      Fase 2 (1.7-3.0 s): los datos del rótulo entran en orden. Sin casita plana azul: el logo es la imagen tal cual. */
-  #intro{position:fixed; inset:0; background:var(--azul-oscuro); display:flex; align-items:center; justify-content:center; z-index:50; animation:introSale .5s ease 4.0s forwards; cursor:pointer; background-image:linear-gradient(rgba(63,127,184,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(63,127,184,.22) 1px, transparent 1px); background-size:45px 45px}
+  #intro{position:fixed; inset:0; background:#5c80ad; display:flex; align-items:center; justify-content:center; z-index:50; animation:introSale .5s ease 4.0s forwards; cursor:pointer; background-image:linear-gradient(rgba(63,127,184,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(63,127,184,.22) 1px, transparent 1px); background-size:45px 45px}
   #intro .intro-centro{text-align:center; width:min(340px,80vw)}
   #intro .intro-casa{width:100%; height:auto; display:block; animation:gira 1.2s ease forwards}
-  #intro .intro-lienzo{animation:none}
+  #intro .intro-video{animation:none}
   @keyframes gira{0%{transform:perspective(600px) rotateY(180deg) rotateX(45deg) scale(.55); opacity:0}55%{opacity:1}100%{transform:perspective(600px) rotateY(0deg) rotateX(0deg) scale(1); opacity:1}}
   #intro .intro-textos{margin-top:12px}
   #intro .elem{opacity:0; animation:sube .4s ease forwards}
@@ -167,8 +167,7 @@
 <!-- Entrada: la casita transparente de Victor girando en 3D, luego los datos del rótulo entran en orden. Dura ~3 s; se quita sola o con un clic. -->
 <div id="intro" onclick="this.remove()" title="Entrar">
   <div class="intro-centro">
-    <canvas class="intro-casa intro-lienzo" id="lienzoIntro" width="384" height="256"></canvas>
-    <video id="videoIntro" src="fotos/animacion-casa.webm" autoplay muted playsinline style="position:absolute; width:1px; height:1px; opacity:0"></video>
+    <video class="intro-casa intro-video" src="fotos/animacion-casa.webm" autoplay muted playsinline></video>
     <div class="intro-textos">
       <div class="elem e1">KEVIN MEJIA</div>
       <div class="elem e2">PROFESSIONAL RENOVATION BUILDER</div>
@@ -179,32 +178,6 @@
     </div>
   </div>
 </div>
-<script>
-/* Lienzo con llave de color: le quita el fondo azul (#5c80ad) al video de la casita, para que gire transparente sobre el azul oscuro. */
-(function(){
-  var v=document.getElementById('videoIntro'), c=document.getElementById('lienzoIntro');
-  if(!v||!c) return;
-  var x=c.getContext('2d'), W=c.width, H=c.height;
-  var KR=92, KG=128, KB=173, D1=144, D2=1600;
-  function cuadro(){
-    if(v.readyState>=2){
-      x.drawImage(v,0,0,W,H);
-      var img=x.getImageData(0,0,W,H), d=img.data;
-      for(var i=0;i<d.length;i+=4){
-        var dr=d[i]-KR, dg=d[i+1]-KG, db=d[i+2]-KB;
-        var q=dr*dr+dg*dg+db*db;
-        if(q<D1){ d[i+3]=0; }
-        else if(q>D2){ d[i+3]=255; }
-        else { d[i+3]=Math.round(255*(q-D1)/(D2-D1)); }
-      }
-      x.putImageData(img,0,0);
-    }
-    if(!v.ended){ requestAnimationFrame(cuadro); }
-  }
-  v.addEventListener('play', function(){ requestAnimationFrame(cuadro); });
-  if(!v.paused){ requestAnimationFrame(cuadro); }
-})();
-</script>
 <script>if(location.hash){var i=document.getElementById('intro'); if(i) i.remove();}</script>
 
 <header>
