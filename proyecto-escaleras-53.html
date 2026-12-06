@@ -42,8 +42,7 @@
   .hamburguesa.abierta span{opacity:0}
   .hamburguesa.abierta::before{opacity:1; transform:translate(-50%,-50%) rotate(45deg) scale(1)}
   .hamburguesa.abierta::after{opacity:1; transform:translate(-50%,-50%) rotate(-45deg) scale(1)}
-  .contenido{max-width:1100px; margin:0 auto; padding:36px 20px; display:grid; grid-template-columns:1fr 300px; gap:36px}
-  .migas{font-size:14px; color:#666; margin-bottom:14px} .migas a{color:var(--azul-oscuro); font-weight:bold}
+  .contenido{max-width:800px; margin:0 auto; padding:36px 20px}
   h1{color:var(--azul-oscuro); font-size:28px; line-height:1.25; margin-bottom:4px}
   .categoria{color:var(--azul-oscuro); font-weight:bold; margin:8px 0 4px}
   .dato{color:#555}
@@ -51,14 +50,11 @@
   .galeria{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px}
   .galeria img{width:100%; height:200px; object-fit:cover; display:block; border-radius:8px}
   .galeria figcaption{font-size:13px; color:#555; margin-top:6px}
-  .lateral{background:var(--gris-claro); border-top:4px solid var(--azul); border-radius:8px; padding:20px; height:fit-content}
-  .lateral h3{color:var(--azul-oscuro); margin-bottom:10px}
-  .btn{display:inline-block; background:var(--azul); color:#fff; font-weight:bold; padding:12px 22px; border-radius:6px; text-decoration:none; margin-top:12px}
+  .volver{text-align:center; margin:0 0 20px} .volver a{color:var(--azul-oscuro); font-weight:bold; text-decoration:none}
   .siguiente{text-align:right; margin-top:28px} .siguiente a{color:var(--azul-oscuro); font-weight:bold; text-decoration:none}
   .nota{font-size:14px; color:#666; margin-top:12px}
   footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center}
   .logo-pie{display:block; width:201px; height:auto; margin:0 auto 16px} footer a{color:#fff}
-  @media(max-width:820px){.contenido{grid-template-columns:1fr}}
 
 
   /* Lightbox (5-dic-2026, pedido de Victor): clic en una foto la muestra en tamaño normal, con Previous / Next. */
@@ -104,11 +100,11 @@
 </header>
 <div class="contenido">
   <main>
-    <p class="migas"><a href="index.html#inicio" data-es="Inicio" data-en="Home">Inicio</a> &raquo; <a href="portafolio.html" data-es="Portafolio" data-en="Portfolio">Portafolio</a> &raquo; Escaleras Frontales · Casa #53</p>
     <h1>Escaleras Frontales · Casa #53</h1>
     <p class="categoria">Renovación</p>
     <p class="dato"><span data-es="Estado: Terminado" data-en="Status: Complete">Estado: Terminado</span> · Massachusetts</p>
     <img class="principal" src="fotos/0fa06bb7.jpg" alt="Escaleras Frontales · Casa #53">
+    <p class="volver"><a href="portafolio.html" data-es="← Volver al Portafolio" data-en="← Back to Portfolio">← Volver al Portafolio</a></p>
     <p>Escaleras de entrada de la casa número 53: del proceso, con la estructura de madera a la vista, al terminado con barandal blanco y peldaños de madera.</p>
     <p class="nota" data-es="Título y descripción provisionales, hasta que Kevin clasifique este proyecto. La ubicación exacta por proyecto queda pendiente de Kevin; por ahora solo se indica Massachusetts." data-en="Provisional title and description, until Kevin classifies this project. The exact location per project is pending from Kevin; for now only Massachusetts is shown.">Título y descripción provisionales, hasta que Kevin clasifique este proyecto. La ubicación exacta por proyecto queda pendiente de Kevin; por ahora solo se indica Massachusetts.</p>
     <div class="galeria">
@@ -118,15 +114,6 @@
     </div>
     <p class="siguiente"><a href="proyecto-casa-completa.html">Casa Completa &gt;</a></p>
   </main>
-  <aside class="lateral">
-    <h3>Catarino Construction Inc.</h3>
-    <p>125 Chestnut St, Chelsea, MA 02150</p>
-    <p data-es="Teléfono: (617) 834-2749" data-en="Phone: (617) 834-2749">Teléfono: (617) 834-2749</p>
-    <p data-es="Correo: catarinoconstruction@gmail.com" data-en="Email: catarinoconstruction@gmail.com">Correo: catarinoconstruction@gmail.com</p>
-    <p data-es="Licencia CSL-116192 · Atlantic Casualty" data-en="License CSL-116192 · Atlantic Casualty">Licencia CSL-116192 · Atlantic Casualty</p>
-    <a class="btn" href="index.html#contacto" data-es="Pedir cotización" data-en="Get a Quote">Pedir cotización</a>
-    <p style="margin-top:14px"><a href="portafolio.html" style="color:var(--azul-oscuro); font-weight:bold" data-es="← Volver al Portafolio" data-en="← Back to Portfolio">← Volver al Portafolio</a></p>
-  </aside>
 </div>
 
 <footer>
