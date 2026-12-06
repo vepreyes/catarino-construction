@@ -101,6 +101,12 @@
   input,textarea{padding:11px; border:1px solid #bbb; border-radius:6px; font-size:15px; width:100%}
   button[type=submit]{background:var(--azul); color:#fff; border:none; padding:13px; border-radius:6px; font-size:16px; font-weight:bold; cursor:pointer}
   button[type=submit]:hover{background:var(--azul-oscuro)}
+  button[type=submit]:disabled{opacity:.6; cursor:wait}
+  /* Aviso que salta al enviar el formulario (6-dic-2026, pedido de Victor): en vez de la página de confirmación de Formspree. */
+  .aviso{position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index:200; padding:20px}
+  .aviso.mostrar{display:flex}
+  .aviso-caja{position:relative; background:#fff; color:var(--azul-oscuro); border-radius:10px; padding:30px 24px 24px; max-width:420px; width:100%; text-align:center; font-size:18px; line-height:1.5; box-shadow:0 8px 30px rgba(0,0,0,.3)}
+  .aviso-cerrar{position:absolute; top:6px; right:12px; background:none; border:none; font-size:22px; cursor:pointer; color:#666; padding:4px 8px}
   .nota{text-align:center; font-size:14px; color:#666; margin-top:12px}
   footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center}
   .logo-pie{display:block; width:201px; height:auto; margin:0 auto 16px}
@@ -375,6 +381,12 @@
     <p class="nota" data-es="Fotos de su proyecto: envíelas por WhatsApp al (617) 834-2749 o por correo a catarinoconstruction@gmail.com" data-en="Photos of your project: send them via WhatsApp to (617) 834-2749 or by email to catarinoconstruction@gmail.com">Fotos de su proyecto: envíelas por WhatsApp al (617) 834-2749 o por correo a catarinoconstruction@gmail.com</p>
     <button type="submit" data-es="Enviar cotización" data-en="Send Quote Request">Enviar cotización</button>
   </form>
+  <div class="aviso" id="aviso" role="dialog" aria-live="polite">
+    <div class="aviso-caja">
+      <button class="aviso-cerrar" id="aviso-cerrar" aria-label="Cerrar">✕</button>
+      <p id="aviso-texto" data-es="¡Gracias! Su solicitud de cotización fue enviada. Respondemos en 3 días." data-en="Thank you! Your quote request was sent. We reply within 3 days.">¡Gracias! Su solicitud de cotización fue enviada. Respondemos en 3 días.</p>
+    </div>
+  </div>
   <p class="nota">Kevin Jaredy Mejia Ramirez · (617) 834-2749 · catarinoconstruction@gmail.com<br>
   125 Chestnut St, Chelsea, MA 02150 · Newton y Wellesley, MA</p>
 </section>
@@ -515,6 +527,42 @@ function filtrarProyectos(btn){
 }
 /* La entrada con la casita se quita sola a los 3.5 s aunque la animación CSS falle. */
 setTimeout(()=>{ const i=document.getElementById('intro'); if(i) i.remove(); }, 4500);
+/* Formulario de cotización (6-dic-2026, pedido de Victor): se envía por AJAX a Formspree y salta un aviso en la página, en vez de ir a la página de confirmación de Formspree. */
+(function(){
+  var form=document.querySelector('#contacto form');
+  var aviso=document.getElementById('aviso');
+  var avisoTexto=document.getElementById('aviso-texto');
+  var boton=form.querySelector('button[type="submit"]');
+  function mostrarAviso(es,en){
+    avisoTexto.setAttribute('data-es',es);
+    avisoTexto.setAttribute('data-en',en);
+    avisoTexto.textContent=idioma==='es'?es:en;
+    aviso.classList.add('mostrar');
+  }
+  document.getElementById('aviso-cerrar').addEventListener('click',function(){ aviso.classList.remove('mostrar'); });
+  aviso.addEventListener('click',function(e){ if(e.target===aviso) aviso.classList.remove('mostrar'); });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    boton.disabled=true;
+    boton.textContent=idioma==='es'?'Enviando…':'Sending…';
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(res){
+        if(res.ok){
+          form.reset();
+          mostrarAviso('¡Gracias! Su solicitud de cotización fue enviada. Respondemos en 3 días.','Thank you! Your quote request was sent. We reply within 3 days.');
+        }else{
+          mostrarAviso('No se pudo enviar. Por favor intente de nuevo o escríbanos por WhatsApp al (617) 834-2749.','Could not be sent. Please try again or message us on WhatsApp at (617) 834-2749.');
+        }
+      })
+      .catch(function(){
+        mostrarAviso('No se pudo enviar. Por favor intente de nuevo o escríbanos por WhatsApp al (617) 834-2749.','Could not be sent. Please try again or message us on WhatsApp at (617) 834-2749.');
+      })
+      .finally(function(){
+        boton.disabled=false;
+        boton.textContent=boton.getAttribute('data-'+idioma);
+      });
+  });
+})();
 </script>
 <a class="llamar-fijo" href="tel:+16178342749" aria-label="Llamar a Catarino Construction"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 </body>
