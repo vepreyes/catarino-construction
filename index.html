@@ -67,6 +67,8 @@
   .hero p.lema{font-size:22px; font-style:italic; color:#d6e6f5}
   .hero p.sub{max-width:640px; margin:16px auto 24px}
   .btn{display:inline-block; background:#fff; color:var(--azul-oscuro); font-weight:bold; padding:12px 26px; border-radius:6px; text-decoration:none; margin:4px}
+  .llamar-fijo{display:none; position:fixed; right:16px; bottom:16px; z-index:30; width:56px; height:56px; border-radius:50%; background:var(--azul); color:#fff; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.35); text-decoration:none}
+  .llamar-fijo svg{width:28px; height:28px}
   .btn.wa{background:#25d366; color:#fff}
   section{max-width:1100px; margin:0 auto; padding:48px 20px}
   h2{color:var(--azul-oscuro); font-size:28px; margin-bottom:6px; text-align:center}
@@ -152,7 +154,7 @@
   .filtros button{background:#fff; border:2px solid var(--azul); color:var(--azul-oscuro); font-weight:bold; padding:7px 14px; border-radius:20px; cursor:pointer; font-size:14px}
   .filtros button.activo{background:var(--azul); color:#fff}
   .mapa{width:100%; height:320px; border:0; border-radius:10px; margin-top:16px}
-  @media(max-width:640px){header.escondido{transform:translateY(-110%)} .hero p.lema{display:none} .hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block; background:var(--azul); border-radius:0 0 10px 10px; padding:6px 12px 12px} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:230px} .hero h1{font-size:28px} nav a{margin-left:10px} .comparador{height:240px}}
+  @media(max-width:640px){.llamar-fijo{display:flex} header.escondido{transform:translateY(-110%)} .hero p.lema{display:none} .hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block; background:var(--azul); border-radius:0 0 10px 10px; padding:6px 12px 12px} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:230px} .hero h1{font-size:28px} nav a{margin-left:10px} .comparador{height:240px}}
   /* Colores de texto explícitos en las cajas claras (no depender de la herencia del body). */
   .card p, .paso p, .stat span, .nosotros p, .faq p, .angi p, form label{color:#333}
 </style>
@@ -488,5 +490,6 @@ function filtrarProyectos(btn){
 /* La entrada con la casita se quita sola a los 3.5 s aunque la animación CSS falle. */
 setTimeout(()=>{ const i=document.getElementById('intro'); if(i) i.remove(); }, 3500);
 </script>
+<a class="llamar-fijo" href="tel:+16178342749" aria-label="Llamar a Catarino Construction"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 </body>
 </html>

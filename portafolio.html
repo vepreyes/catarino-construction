@@ -22,6 +22,8 @@
   body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
   html{scroll-padding-top:165px}
   header{background:var(--azul-oscuro); color:#fff; padding:4px 20px; position:sticky; top:0; z-index:10; transition:transform .3s ease; transform:translateY(0)}
+  .llamar-fijo{display:none; position:fixed; right:16px; bottom:16px; z-index:30; width:56px; height:56px; border-radius:50%; background:var(--azul); color:#fff; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.35); text-decoration:none}
+  .llamar-fijo svg{width:28px; height:28px}
   nav{margin-left:auto}
   .barra{display:flex; justify-content:flex-start; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
   .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff}
@@ -66,7 +68,7 @@
   .nota{text-align:center; font-size:14px; color:#666; margin-top:24px}
   footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center}
   footer a{color:#fff}
-  @media(max-width:640px){header.escondido{transform:translateY(-110%)} .hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block; background:var(--azul); border-radius:0 0 10px 10px; padding:6px 12px 12px} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:230px} nav a{margin-left:10px}}
+  @media(max-width:640px){.llamar-fijo{display:flex} header.escondido{transform:translateY(-110%)} .hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block; background:var(--azul); border-radius:0 0 10px 10px; padding:6px 12px 12px} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:230px} nav a{margin-left:10px}}
 
 </style>
 </head>
@@ -255,5 +257,6 @@ function filtrar(btn){
   document.querySelectorAll('.tarjeta').forEach(t=>{ t.style.display=(f==='todos'||t.getAttribute('data-cat')===f)?'':'none'; });
 }
 </script>
+<a class="llamar-fijo" href="tel:+16178342749" aria-label="Llamar a Catarino Construction"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 </body>
 </html>
