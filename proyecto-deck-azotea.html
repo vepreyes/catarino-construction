@@ -47,6 +47,9 @@
   .categoria{color:var(--azul-oscuro); font-weight:bold; margin:8px 0 4px}
   .dato{color:#555}
   .principal{width:100%; border-radius:8px; margin:20px 0}
+  .videos{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
+  .videos figure{margin:0}
+  @media (max-width:640px){.videos{grid-template-columns:1fr}}
   .galeria{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px}
   .galeria img{width:100%; height:200px; object-fit:cover; display:block; border-radius:8px}
   .galeria figcaption{font-size:13px; color:#555; margin-top:6px}
@@ -106,15 +109,16 @@
     <img class="principal" src="fotos/deck-01.jpg" alt="Deck en Azotea">
     <p class="volver"><a href="portafolio.html" data-es="← Volver al Portafolio" data-en="← Back to Portfolio">← Volver al Portafolio</a></p>
     <p data-es="Deck grande en azotea, piso composite color madera clara y barandal negro de metal, con postes altos para luces. Una escalera espiral baja a otro deck inferior, también hecho por Catarino. Al fondo se ve el puente Tobin." data-en="Large rooftop deck, light wood-tone composite flooring and black metal railing, with tall posts for lights. A spiral staircase leads down to a lower deck, also built by Catarino. The Tobin Bridge is visible in the background.">Deck grande en azotea, piso composite color madera clara y barandal negro de metal, con postes altos para luces. Una escalera espiral baja a otro deck inferior, también hecho por Catarino. Al fondo se ve el puente Tobin.</p>
-    <p class="nota" data-es="Título y descripción provisionales, hasta que Kevin clasifique este proyecto. La ubicación exacta por proyecto queda pendiente de Kevin; por ahora solo se indica Massachusetts." data-en="Provisional title and description, until Kevin classifies this project. The exact location per project is pending from Kevin; for now only Massachusetts is shown.">Título y descripción provisionales, hasta que Kevin clasifique este proyecto. La ubicación exacta por proyecto queda pendiente de Kevin; por ahora solo se indica Massachusetts.</p>
-    <figure style="margin:16px auto;max-width:420px">
+    <div class="videos">
+    <figure>
       <video controls muted playsinline preload="none" poster="fotos/deck-azotea-video-poster.jpg" style="width:100%;display:block;border-radius:8px;background:#000"><source src="fotos/deck-azotea-video.mp4" type="video/mp4"></video>
       <figcaption data-es="Video — Recorrido del deck en azotea (sin audio)" data-en="Video — Rooftop deck walkthrough (no audio)">Video — Recorrido del deck en azotea (sin audio)</figcaption>
     </figure>
-    <figure style="margin:16px auto;max-width:420px">
+    <figure>
       <video controls muted playsinline preload="none" poster="fotos/deck-azotea-video-2-poster.jpg" style="width:100%;display:block;border-radius:8px;background:#000"><source src="fotos/deck-azotea-video-2.mp4" type="video/mp4"></video>
       <figcaption data-es="Video — Deck en azotea, vista y escalera espiral (sin audio)" data-en="Video — Rooftop deck, view and spiral staircase (no audio)">Video — Deck en azotea, vista y escalera espiral (sin audio)</figcaption>
     </figure>
+    </div>
     <div class="galeria">
       <figure><img src="fotos/deck-01.jpg" alt="Vista general — Deck en Azotea"><figcaption>Vista general</figcaption></figure>
       <figure><img src="fotos/deck-02.jpg" alt="Piso y barandal — Deck en Azotea"><figcaption>Piso y barandal</figcaption></figure>
