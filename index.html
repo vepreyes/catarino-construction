@@ -140,6 +140,11 @@
   .angi img.sello{width:170px; max-width:60%; display:block; margin:14px auto 0}
   #resenas .cards .estrellas{color:#e8a100; font-size:20px; letter-spacing:2px; margin-bottom:8px}
   #resenas .cards .autor{display:block; margin-top:12px; color:var(--azul-oscuro); font-weight:bold}
+  .fotos-nosotros{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px}
+  .fotos-nosotros figure{margin:0}
+  .fotos-nosotros img{width:100%; height:420px; object-fit:cover; display:block; border-radius:8px}
+  .fotos-nosotros figcaption{font-size:13px; color:#555; margin-top:6px; text-align:center}
+  @media(max-width:640px){.fotos-nosotros{grid-template-columns:1fr} .fotos-nosotros img{height:auto}}
   .comparadores{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:14px}
   .comparador{cursor:pointer; position:relative; overflow:hidden; border-radius:8px; aspect-ratio:3/4; background:#0a2f52}
   .comparador img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#0a2f52}
@@ -270,6 +275,10 @@
     <p data-es="Mi historia en la construcción comenzó en el año 2000, cuando llegué a Los Ángeles, California, y empecé a trabajar para una compañía de construcción ganando ocho dólares la hora. Durante seis años aprendí el oficio, y luego, con mis propias herramientas y mi camioneta, empecé a trabajar por mi cuenta." data-en="My story in construction began in the year 2000, when I arrived in Los Angeles, California, and started working for a construction company earning eight dollars an hour. For six years I learned the trade, and then, with my own tools and my truck, I started working on my own.">Mi historia en la construcción comenzó en el año 2000, cuando llegué a Los Ángeles, California, y empecé a trabajar para una compañía de construcción ganando ocho dólares la hora. Durante seis años aprendí el oficio, y luego, con mis propias herramientas y mi camioneta, empecé a trabajar por mi cuenta.</p>
     <p data-es="En noviembre de 2011 me mudé a Massachusetts. En la primavera de 2012 volví a la construcción, y en 2016 empecé a hacer trabajos independientes. Massachusetts me dio la oportunidad de crecer: saqué mi licencia CSL de supervisor de construcción y mi licencia de home improvement, y formé mi compañía — primero como DBA, luego como LLC, y hoy como corporación, con seguro de workers' compensation y responsabilidad civil." data-en="In November 2011 I moved to Massachusetts. In the spring of 2012 I returned to construction, and in 2016 I started working independently. Massachusetts gave me the chance to grow: I earned my CSL construction supervisor license and my home improvement license, and I formed my company — first as a DBA, then as an LLC, and today as a corporation, with workers' compensation and liability insurance.">En noviembre de 2011 me mudé a Massachusetts. En la primavera de 2012 volví a la construcción, y en 2016 empecé a hacer trabajos independientes. Massachusetts me dio la oportunidad de crecer: saqué mi licencia CSL de supervisor de construcción y mi licencia de home improvement, y formé mi compañía — primero como DBA, luego como LLC, y hoy como corporación, con seguro de workers' compensation y responsabilidad civil.</p>
     <p data-es="Hoy Catarino Construction cuenta con un equipo de ocho a diez personas, una cartera de 220 clientes y 322 proyectos desde que nos formalizamos como corporación." data-en="Today Catarino Construction has a team of eight to ten people, a portfolio of 220 clients and 322 projects since we formalized as a corporation.">Hoy Catarino Construction cuenta con un equipo de ocho a diez personas, una cartera de 220 clientes y 322 proyectos desde que nos formalizamos como corporación.</p>
+    <div class="fotos-nosotros">
+      <figure><img src="fotos/kevin-martillo-demoledor.jpg" alt="Kevin trabajando con el martillo demoledor"><figcaption data-es="Kevin trabajando con el martillo demoledor" data-en="Kevin working with the demolition hammer">Kevin trabajando con el martillo demoledor</figcaption></figure>
+      <figure><img src="fotos/kevin-cortando-concreto.jpg" alt="Kevin cortando concreto"><figcaption data-es="Kevin cortando concreto" data-en="Kevin cutting concrete">Kevin cortando concreto</figcaption></figure>
+    </div>
   </div>
 </section>
 
