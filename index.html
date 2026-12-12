@@ -141,7 +141,7 @@
   #resenas .cards .estrellas{color:#e8a100; font-size:20px; letter-spacing:2px; margin-bottom:8px}
   #resenas .cards .autor{display:block; margin-top:12px; color:var(--azul-oscuro); font-weight:bold}
   .comparadores{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:14px}
-  .comparador{position:relative; overflow:hidden; border-radius:8px; aspect-ratio:3/4; background:#0a2f52}
+  .comparador{cursor:pointer; position:relative; overflow:hidden; border-radius:8px; aspect-ratio:3/4; background:#0a2f52}
   .comparador img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#0a2f52}
   .comparador img.antes{clip-path:inset(0 50% 0 0)}
   .comparador .divisor{position:absolute; top:0; bottom:0; left:50%; width:3px; background:#fff; box-shadow:0 0 6px rgba(0,0,0,.6); z-index:3}
@@ -303,7 +303,7 @@
   <!-- Comparadores antes/después (11-dic-2026, pedido de Victor): tres del mismo tamaño en rejilla. -->
   <div class="comparadores">
   <div>
-  <div class="comparador">
+  <div class="comparador" data-enlace="galeria.html#escaleras-53" title="Ver el proyecto en la galería">
     <img src="fotos/0fa06bb7.jpg" alt="Escaleras Frontales — terminadas">
     <img class="antes" src="fotos/foto-150-db2d7e85.jpg" alt="Escaleras Frontales — largueros pelados, antes">
     <div class="divisor"></div>
@@ -314,7 +314,7 @@
   <p class="nota" data-es="Escaleras Frontales — arrastre el control para comparar el antes (largueros pelados) con el después (terminadas). Mismo lugar, el ángulo está un poco corrido." data-en="Front Stairs — drag the slider to compare the before (bare stringers) with the after (finished). Same spot, the angle is slightly shifted.">Escaleras Frontales — arrastre el control para comparar el antes (largueros pelados) con el después (terminadas). Mismo lugar, el ángulo está un poco corrido.</p>
   </div>
   <div>
-  <div class="comparador">
+  <div class="comparador" data-enlace="galeria.html#entrada-sotano" title="Ver el proyecto en la galería">
     <img src="fotos/entrada-sotano-despues.jpg" alt="Entrada al sótano — terminada">
     <img class="antes" src="fotos/entrada-sotano-antes.jpg" alt="Entrada al sótano — en proceso, antes">
     <div class="divisor"></div>
@@ -325,7 +325,7 @@
   <p class="nota" data-es="Entrada al Sótano — arrastre el control para comparar el antes (escalera de concreto a la vista) con el después (entrada cerrada y terminada)." data-en="Basement Entrance — drag the slider to compare the before (concrete stairway exposed) with the after (enclosed and finished entrance).">Entrada al Sótano — arrastre el control para comparar el antes (escalera de concreto a la vista) con el después (entrada cerrada y terminada).</p>
   </div>
   <div>
-  <div class="comparador">
+  <div class="comparador" data-enlace="galeria.html#carport" title="Ver el proyecto en la galería">
     <img src="fotos/7ab17012.jpg" alt="Carport — terminado">
     <img class="antes" src="fotos/carport-antes-ajustada.jpg" alt="Carport — estructura en proceso, antes">
     <div class="divisor"></div>
@@ -525,6 +525,12 @@ const obs=new IntersectionObserver((entradas)=>{
   entradas.forEach(e=>{ if(e.isIntersecting){ animarContador(e.target); obs.unobserve(e.target); } });
 },{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>obs.observe(el));
+/* Clic en el comparador abre el proyecto en la galería; el control sigue funcionando. */
+document.querySelectorAll(".comparador[data-enlace]").forEach(function(c){
+  c.addEventListener("click", function(e){
+    if(e.target.tagName !== "INPUT") location.href = c.getAttribute("data-enlace");
+  });
+});
 /* Comparador antes/después: el control recorta la foto de arriba y mueve la línea. */
 function moverComparador(el){
   const c = el.closest('.comparador');
