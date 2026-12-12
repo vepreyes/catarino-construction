@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basement en Andover — Catarino Construction Inc.</title>
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+  :root{--azul:#145da0; --azul-oscuro:#0e3d6b; --azul-claro:#e8f1f9; --gris:#333; --gris-claro:#f4f6f8; --blanco:#fff; --dorado:#c9a227}
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:Arial,Helvetica,sans-serif; color:var(--gris); line-height:1.6}
+  html{scroll-padding-top:165px}
+  header{background:var(--azul-oscuro); color:#fff; padding:4px 20px; position:sticky; top:0; z-index:10; transition:transform .3s ease; transform:translateY(0)}
+  .llamar-fijo{display:none; position:fixed; right:16px; bottom:16px; z-index:30; width:56px; height:56px; border-radius:50%; background:var(--azul); color:#fff; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.35); text-decoration:none}
+  .llamar-fijo svg{width:28px; height:28px}
+  .llamar-fijo::after{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--azul); animation:pulso-llamada 2s ease-out infinite}
+  @keyframes pulso-llamada{0%{transform:scale(1); opacity:.7} 100%{transform:scale(1.6); opacity:0}}
+  nav{margin-left:auto}
+  .barra{display:flex; justify-content:flex-start; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:10px}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff}
+  .logo img{flex:none; width:201px; height:auto}
+  .logo .nombre{font-weight:bold; font-size:17px; letter-spacing:1px; line-height:1.2}
+  .logo .nombre span{display:block; font-size:10px; letter-spacing:3px; color:#bcd6ee; font-weight:normal}
+  nav a{color:#fff; text-decoration:none; margin-left:18px; font-size:15px}
+  nav a:hover{text-decoration:underline}
+  .interruptor{display:flex; flex-direction:column; width:46px; border-radius:10px; overflow:hidden; border:2px solid rgba(255,255,255,.4); background:#0a2c4e; box-shadow:0 2px 6px rgba(0,0,0,.35); flex:none}
+  .interruptor .mitad{border:0; padding:5px 0; cursor:pointer; display:flex; align-items:center; justify-content:center; background:transparent}
+  .interruptor .mitad svg{display:block; border-radius:2px}
+  .interruptor .usa svg{width:34px; height:18px}
+  .interruptor .esp svg{width:27px; height:18px}
+  .interruptor .mitad.activa{background:rgba(255,255,255,.16); box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+  .interruptor .mitad:not(.activa) svg{filter:grayscale(.65) brightness(.7); opacity:.7}
+  .interruptor .mitad + .mitad{border-top:1px solid rgba(255,255,255,.25)}
+  .lema-movil{display:none}
+  .hamburguesa{display:none; position:relative; background:transparent; border:2px solid rgba(255,255,255,.6); border-radius:8px; padding:8px 10px; cursor:pointer; flex:none; margin-left:auto}
+  .hamburguesa span{display:block; width:22px; height:2px; background:#fff; margin:5px 0; border-radius:2px; transition:opacity .2s ease}
+  .hamburguesa::before, .hamburguesa::after{content:""; position:absolute; left:50%; top:50%; width:18px; height:2px; background:#fff; border-radius:2px; opacity:0; transition:opacity .2s ease, transform .25s ease}
+  .hamburguesa::before{transform:translate(-50%,-50%) rotate(45deg) scale(.5)}
+  .hamburguesa::after{transform:translate(-50%,-50%) rotate(-45deg) scale(.5)}
+  .hamburguesa.abierta span{opacity:0}
+  .hamburguesa.abierta::before{opacity:1; transform:translate(-50%,-50%) rotate(45deg) scale(1)}
+  .hamburguesa.abierta::after{opacity:1; transform:translate(-50%,-50%) rotate(-45deg) scale(1)}
+  .contenido{max-width:800px; margin:0 auto; padding:36px 20px}
+  h1{color:var(--azul-oscuro); font-size:28px; line-height:1.25; margin-bottom:4px}
+  .categoria{color:var(--azul-oscuro); font-weight:bold; margin:8px 0 4px}
+  .dato{color:#555}
+  .principal{width:100%; border-radius:8px; margin:20px 0}
+  .galeria{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px}
+  .galeria img{width:100%; height:200px; object-fit:cover; display:block; border-radius:8px}
+  .galeria figcaption{font-size:13px; color:#555; margin-top:6px}
+  .volver{text-align:center; margin:0 0 20px} .volver a{color:var(--azul-oscuro); font-weight:bold; text-decoration:none}
+  .siguiente{text-align:right; margin-top:28px} .siguiente a{color:var(--azul-oscuro); font-weight:bold; text-decoration:none}
+  .nota{font-size:14px; color:#666; margin-top:12px}
+  footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center}
+  .logo-pie{display:block; width:201px; height:auto; margin:0 auto 16px} footer a{color:#fff}
+
+
+  /* Lightbox (5-dic-2026, pedido de Victor): clic en una foto la muestra en tamaño normal, con Previous / Next. */
+  .galeria img, .principal{cursor:pointer}
+  .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; z-index:100}
+  .lightbox.abierto{display:flex}
+  .lightbox img{max-width:92vw; max-height:85vh; object-fit:contain; border-radius:4px}
+  .lightbox button{position:absolute; background:rgba(14,61,107,.9); color:#fff; border:2px solid #fff; border-radius:6px; font-weight:bold; cursor:pointer; padding:12px 18px; font-size:16px}
+  .lb-prev{left:16px; top:50%; transform:translateY(-50%)}
+  .lb-next{right:16px; top:50%; transform:translateY(-50%)}
+  .lb-cerrar{top:16px; right:16px; padding:8px 14px}
+  .lb-contador{position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:#fff; font-weight:bold}
+  @media(max-width:640px){.logo-pie{width:150px} .logo img{width:150px} .llamar-fijo{display:flex} header.escondido{transform:translateY(-110%)} .hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block; background:var(--azul); border-radius:0 0 10px 10px; padding:6px 12px 12px} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:185px} .lightbox button{padding:10px 12px; font-size:14px} .lb-prev,.lb-next{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="logo" href="index.html">
+      <!-- Logo de Catarino (5-dic-2026): la imagen de Victor tal cual, la casita en líneas blancas con transparencia (fotos/logo-catarino.png), sobre el azul del encabezado. Sin editar. -->
+      <img src="fotos/logo-catarino.png" width="201" height="141" alt="Logo Catarino Construction">
+      <div class="nombre">CATARINO CONSTRUCTION INC.<span>PROFESSIONAL RENOVATION BUILDER</span></div>
+    </a>
+    <button class="hamburguesa" type="button" onclick="toggleMenu()" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="lema-movil">You say we do it!</div>
+    <div class="interruptor" role="group" aria-label="Idioma / Language">
+      <button type="button" class="mitad usa" data-lang="en" onclick="cambiarIdioma('en')" aria-label="English" title="English">
+          <svg viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><path fill="#b22234" d="M0 0h19v.77H0zM0 1.54h19v.77H0zM0 3.08h19v.77H0zM0 4.62h19v.77H0zM0 6.15h19v.77H0zM0 7.69h19v.77H0zM0 9.23h19v.77H0z"/><rect width="7.6" height="5.38" fill="#3c3b6e"/><rect width="7.6" height="5.38" fill="url(#usStars)"/><defs><pattern id="usStars" width="1.27" height="1.08" patternUnits="userSpaceOnUse"><circle cx=".64" cy=".27" r=".22" fill="#fff"/><circle cx="0" cy=".81" r=".22" fill="#fff"/><circle cx="1.27" cy=".81" r=".22" fill="#fff"/></pattern></defs></svg>
+      </button>
+      <button type="button" class="mitad esp activa" data-lang="es" onclick="cambiarIdioma('es')" aria-label="Español" title="Español">
+          <svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/></svg>
+      </button>
+    </div>
+    <nav>
+      <a href="index.html#servicios" data-es="Servicios" data-en="Services">Servicios</a>
+      <a href="index.html#nosotros" data-es="Nosotros" data-en="About Us">Nosotros</a>
+      <a href="index.html#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a href="portafolio.html" data-es="Portafolio" data-en="Portfolio">Portafolio</a>
+      <a href="index.html#resenas" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+      <a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+    </nav>
+  </div>
+</header>
+<div class="contenido">
+  <main>
+    <h1>Basement en Andover</h1>
+    <p class="categoria">Renovación</p>
+    <p class="dato"><span data-es="Estado: Terminado" data-en="Status: Complete">Estado: Terminado</span> · 78 Bellevue Road, Andover</p>
+    <img class="principal" src="fotos/andover-antes-05.jpg" alt="Basement en Andover">
+    <p class="volver"><a href="portafolio.html" data-es="← Volver al Portafolio" data-en="← Back to Portfolio">← Volver al Portafolio</a></p>
+    <p>Terminación de un basement grande en Andover, con gimnasio y sala de cine en casa (home theater). Estructura, aislamiento y preparación completa del espacio. Las fotos del después están pendientes.</p>
+    <p class="nota" data-es="Proyecto 3. 78 Bellevue Road, Andover. Basement con gimnasio y home theater; fotos del antes y durante la obra, el después está pendiente." data-en="Project 3. 78 Bellevue Road, Andover. Basement with gym and home theater; before and during photos, after photos pending.">Proyecto 3. 78 Bellevue Road, Andover. Basement con gimnasio y home theater; fotos del antes y durante la obra, el después está pendiente.</p>
+    <div class="galeria">
+      <figure><img src="fotos/andover-antes-01.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-02.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-03.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-04.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-05.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-06.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-07.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-08.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-09.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-10.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-11.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-12.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-antes-13.jpg" alt="Antes — Basement sin terminar, Basement en Andover"><figcaption>Antes — Basement sin terminar</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-01.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-02.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-03.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-04.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-05.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-06.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-07.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-08.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-09.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-10.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-11.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><img src="fotos/andover-proceso-12.jpg" alt="Durante — Estructura y aislamiento, Basement en Andover"><figcaption>Durante — Estructura y aislamiento</figcaption></figure>
+      <figure><video controls preload="none" poster="fotos/andover-video-poster.jpg" style="width:100%;height:200px;object-fit:cover;display:block;border-radius:8px;background:#000"><source src="fotos/andover-video-proceso.mp4" type="video/mp4"></video><figcaption>Durante — Video del proceso</figcaption></figure>
+    </div>
+    <p class="siguiente"><a href="proyecto-deck-azotea.html">Deck en Azotea &gt;</a></p>
+  </main>
+</div>
+
+<footer>
+  <img class="logo-pie" src="fotos/logo-catarino.png" alt="Logo Catarino Construction">
+  <p><strong>CATARINO CONSTRUCTION INC.</strong> — Professional Renovation Builder</p>
+  <p data-es="Licencia CSL-116192 · Seguro Atlantic Casualty · Fully Licensed &amp; Insured" data-en="License CSL-116192 · Atlantic Casualty Insurance · Fully Licensed &amp; Insured">Licencia CSL-116192 · Seguro Atlantic Casualty · Fully Licensed &amp; Insured</p>
+  <p>★★★★★ 5.0 en Angi · 40 reseñas · <a href="https://www.angi.com/companylist/us/ma/malden/catarino-construction-reviews-9099152.htm" target="_blank" rel="noopener">angi.com — Catarino Construction</a></p>
+  <p>(617) 834-2749 · <a href="mailto:catarinoconstruction@gmail.com">catarinoconstruction@gmail.com</a></p>
+  <p style="margin-top:14px; font-size:13px"><span data-es="Sitio web por" data-en="Website by">Sitio web por</span> <a href="https://vepreyes.github.io/wayakbatz-technology/" target="_blank" rel="noopener">WayakBatz Technology</a></p>
+</footer>
+
+
+<script>
+let idioma='es';
+function cambiarIdioma(forzar){
+  idioma = forzar || (idioma==='es' ? 'en' : 'es');
+  document.documentElement.lang = idioma;
+  document.querySelectorAll('[data-es]').forEach(el=>{
+    el.textContent = el.getAttribute('data-'+idioma);
+  });
+  document.querySelectorAll('.interruptor .mitad').forEach(b=>{
+    b.classList.toggle('activa', b.dataset.lang===idioma);
+  });
+}
+/* Menú móvil (como Calero's): el botón de las 3 rayitas abre y cierra el menú. */
+function toggleMenu(){
+  var n=document.querySelector('nav');
+  var abierto=n.classList.toggle('abierto');
+  var b=document.querySelector('.hamburguesa');
+  b.classList.toggle('abierta', abierto);
+  b.setAttribute('aria-expanded', abierto);
+}
+var ignorarHasta=0, enSalto=false, saltoTimer=null;
+document.querySelectorAll('nav a').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.querySelector('nav').classList.remove('abierto');
+    var b=document.querySelector('.hamburguesa');
+    b.classList.remove('abierta');
+    b.setAttribute('aria-expanded','false');
+    ignorarHasta=Date.now()+800;
+    enSalto=true;
+    clearTimeout(saltoTimer);
+    saltoTimer=setTimeout(function(){ enSalto=false; }, 2000);
+  });
+});
+/* Selección por arrastre en el menú móvil: se mantiene presionado, se desliza el dedo por las opciones y al soltar se abre la que quedó bajo el dedo. */
+(function(){
+  var nav=document.querySelector('nav');
+  var actual=null, arrastrando=false;
+  function resaltar(a){
+    if(actual===a) return;
+    if(actual) actual.classList.remove('tocado');
+    actual=a;
+    if(actual) actual.classList.add('tocado');
+  }
+  nav.addEventListener('touchstart', function(e){
+    var a=e.target.closest('a');
+    if(a){ arrastrando=true; resaltar(a); }
+  }, {passive:true});
+  nav.addEventListener('touchmove', function(e){
+    if(!arrastrando) return;
+    e.preventDefault();
+    var t=e.touches[0];
+    var el=document.elementFromPoint(t.clientX, t.clientY);
+    var a=el && el.closest ? el.closest('a') : null;
+    resaltar(a && nav.contains(a) ? a : null);
+  }, {passive:false});
+  nav.addEventListener('touchend', function(e){
+    if(!arrastrando) return;
+    arrastrando=false;
+    if(actual){ e.preventDefault(); var a=actual; resaltar(null); a.click(); }
+  });
+  nav.addEventListener('touchcancel', function(){ arrastrando=false; resaltar(null); });
+})();
+/* Encabezado que se esconde al bajar a leer y vuelve al subir (para ganar espacio). */
+(function(){
+  var header=document.querySelector('header');
+  var refY=window.scrollY||0, oculto=false;
+  function mostrar(){ header.classList.remove('escondido'); oculto=false; }
+  function esconder(){
+    header.classList.add('escondido'); oculto=true;
+    var n=document.querySelector('nav');
+    if(n){ n.classList.remove('abierto'); }
+    var b=document.querySelector('.hamburguesa');
+    if(b){ b.classList.remove('abierta'); b.setAttribute('aria-expanded','false'); }
+  }
+  window.addEventListener('scroll', function(){
+    var y=window.scrollY||0;
+    if(!window.matchMedia('(max-width:640px)').matches){ mostrar(); refY=y; return; }
+    var nav=document.querySelector('nav');
+    if(nav && nav.classList.contains('abierto')){ refY=y; return; }
+    if(enSalto || Date.now()<ignorarHasta){ mostrar(); refY=y; clearTimeout(saltoTimer); saltoTimer=setTimeout(function(){ enSalto=false; }, 250); return; }
+    if(y<=0){ mostrar(); refY=0; return; }
+    if(oculto){
+      if(y<refY-10){ mostrar(); refY=y; }
+      else { refY=Math.max(refY,y); }
+    } else {
+      if(y>refY+10){ esconder(); refY=y; }
+      else { refY=Math.min(refY,y); }
+    }
+  }, {passive:true});
+  window.addEventListener('resize', function(){
+    if(!window.matchMedia('(max-width:640px)').matches){ mostrar(); refY=window.scrollY||0; }
+  });
+})();
+</script>
+
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada">
+  <button class="lb-cerrar" id="lb-cerrar" aria-label="Cerrar">✕</button>
+  <button class="lb-prev" id="lb-prev">‹ Previous</button>
+  <img id="lb-img" src="" alt="Foto del proyecto ampliada">
+  <button class="lb-next" id="lb-next">Next ›</button>
+  <span class="lb-contador" id="lb-contador"></span>
+</div>
+<script>
+(function(){
+  var fotos = Array.prototype.slice.call(document.querySelectorAll('.galeria img'));
+  var principal = document.querySelector('.principal');
+  var caja = document.getElementById('lightbox');
+  var img = document.getElementById('lb-img');
+  var contador = document.getElementById('lb-contador');
+  var i = 0;
+  function mostrar(n){
+    i = (n + fotos.length) % fotos.length;
+    img.src = fotos[i].src;
+    img.alt = fotos[i].alt;
+    contador.textContent = (i+1) + ' / ' + fotos.length;
+  }
+  function abrir(n){ mostrar(n); caja.classList.add('abierto'); document.body.style.overflow='hidden'; }
+  function cerrar(){ caja.classList.remove('abierto'); document.body.style.overflow=''; }
+  fotos.forEach(function(f, n){ f.addEventListener('click', function(){ abrir(n); }); });
+  if(principal){ principal.addEventListener('click', function(){ abrir(0); }); }
+  document.getElementById('lb-prev').addEventListener('click', function(e){ e.stopPropagation(); mostrar(i-1); });
+  document.getElementById('lb-next').addEventListener('click', function(e){ e.stopPropagation(); mostrar(i+1); });
+  document.getElementById('lb-cerrar').addEventListener('click', cerrar);
+  caja.addEventListener('click', function(e){ if(e.target===caja) cerrar(); });
+  document.addEventListener('keydown', function(e){
+    if(!caja.classList.contains('abierto')) return;
+    if(e.key==='ArrowLeft') mostrar(i-1);
+    if(e.key==='ArrowRight') mostrar(i+1);
+    if(e.key==='Escape') cerrar();
+  });
+  /* Gestos en móvil (pedido de Victor, 6-dic-2026): deslizar el dedo a la izquierda o derecha cambia de foto. */
+  var toqueX = 0, toqueY = 0;
+  caja.addEventListener('touchstart', function(e){
+    var t = e.changedTouches[0];
+    toqueX = t.clientX; toqueY = t.clientY;
+  }, {passive:true});
+  caja.addEventListener('touchend', function(e){
+    if(!caja.classList.contains('abierto')) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - toqueX, dy = t.clientY - toqueY;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){
+      if(dx < 0) mostrar(i+1); else mostrar(i-1);
+    }
+  }, {passive:true});
+})();
+</script>
+
+<a class="llamar-fijo" href="tel:+16178342749" aria-label="Llamar a Catarino Construction"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+</body>
+</html>
