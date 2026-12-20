@@ -53,6 +53,10 @@
   .volver{text-align:center; margin:0 0 20px} .volver a{color:var(--azul-oscuro); font-weight:bold; text-decoration:none}
   .siguiente{text-align:right; margin-top:28px} .siguiente a{color:var(--azul-oscuro); font-weight:bold; text-decoration:none}
   .nota{font-size:14px; color:#666; margin-top:12px}
+  .comparacion{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0}
+  .comparacion img{width:100%; height:320px; object-fit:cover; display:block; border-radius:8px}
+  .comparacion figcaption{font-size:14px; font-weight:700; margin-top:6px; text-align:center}
+  @media(max-width:640px){.comparacion img{height:200px}}
   footer{background:var(--azul-oscuro); color:#cfe0f0; padding:32px 20px; text-align:center}
   .logo-pie{display:block; width:201px; height:auto; margin:0 auto 16px} footer a{color:#fff}
 
@@ -108,10 +112,15 @@
   <main>
     <h1>75 Garland Street</h1>
     <p class="categoria" data-es="Renovación" data-en="Renovation">Renovación</p>
-    <p class="dato"><span data-es="Estado: En proceso" data-en="Status: In progress">Estado: En proceso</span> · 75 Garland Street, Chelsea, Massachusetts</p>
-    <img class="principal" src="fotos/garland-proceso-01.jpg" alt="Siding y trim de ventanas en 75 Garland Street, Chelsea">
+    <p class="dato"><span data-es="Estado: Terminado" data-en="Status: Completed">Estado: Terminado</span> · 75 Garland Street, Chelsea, Massachusetts</p>
+    <img class="principal" src="fotos/garland-despues-03.jpg" alt="Casa terminada en 75 Garland Street, Chelsea">
     <p data-es="Siding y trim de ventanas en 75 Garland Street, Chelsea, Massachusetts." data-en="Siding and window trim at 75 Garland Street, Chelsea, Massachusetts.">Siding y trim de ventanas en 75 Garland Street, Chelsea, Massachusetts.</p>
-    <p class="nota" data-es="75 Garland Street, Chelsea, Massachusetts. En las fotos se ve el proceso de la obra: siding y trim de ventanas." data-en="75 Garland Street, Chelsea, Massachusetts. The photos show the work in progress: siding and window trim.">75 Garland Street, Chelsea, Massachusetts. En las fotos se ve el proceso de la obra: siding y trim de ventanas.</p>
+    <p class="nota" data-es="75 Garland Street, Chelsea, Massachusetts. Siding azul y trim blanco de ventanas, con porche envolvente. Las fotos muestran el proceso y el resultado." data-en="75 Garland Street, Chelsea, Massachusetts. Blue siding and white window trim, with a wraparound porch. The photos show the process and the result.">75 Garland Street, Chelsea, Massachusetts. Siding azul y trim blanco de ventanas, con porche envolvente. Las fotos muestran el proceso y el resultado.</p>
+    <h2 data-es="Antes y después" data-en="Before and after">Antes y después</h2>
+    <div class="comparacion">
+      <figure><img src="fotos/garland-proceso-05.jpg" alt="Antes — Lateral y frente de la casa, 75 Garland Street"><figcaption data-es="Antes" data-en="Before">Antes</figcaption></figure>
+      <figure><img src="fotos/garland-despues-02.jpg" alt="Después — Lateral y frente de la casa, 75 Garland Street"><figcaption data-es="Después" data-en="After">Después</figcaption></figure>
+    </div>
     <div class="galeria">
       <figure><img src="fotos/garland-proceso-01.jpg" alt="Durante — Frente de la casa, siding en proceso, 75 Garland Street"><figcaption data-es="Durante — Frente de la casa, siding en proceso" data-en="During — Front of the house, siding in progress">Durante — Frente de la casa, siding en proceso</figcaption></figure>
       <figure><img src="fotos/garland-proceso-02.jpg" alt="Durante — Siding en el lateral de la casa, 75 Garland Street"><figcaption data-es="Durante — Siding en el lateral de la casa" data-en="During — Siding on the side of the house">Durante — Siding en el lateral de la casa</figcaption></figure>
@@ -119,6 +128,17 @@
       <figure><img src="fotos/garland-proceso-04.jpg" alt="Durante — Siding en el frente, segundo piso, 75 Garland Street"><figcaption data-es="Durante — Siding en el frente, segundo piso" data-en="During — Siding on the front, second floor">Durante — Siding en el frente, segundo piso</figcaption></figure>
       <figure><img src="fotos/garland-proceso-05.jpg" alt="Durante — Vista del lateral y el frente, 75 Garland Street"><figcaption data-es="Durante — Vista del lateral y el frente" data-en="During — View of the side and front">Durante — Vista del lateral y el frente</figcaption></figure>
       <figure><img src="fotos/garland-proceso-06.jpg" alt="Durante — Frente de la casa, trim de ventanas, 75 Garland Street"><figcaption data-es="Durante — Frente de la casa, trim de ventanas" data-en="During — Front of the house, window trim">Durante — Frente de la casa, trim de ventanas</figcaption></figure>
+      <figure><img src="fotos/garland-despues-01.jpg" alt="Después — Vista lateral y porche, 75 Garland Street"><figcaption data-es="Después — Vista lateral y porche" data-en="After — Side view and porch">Después — Vista lateral y porche</figcaption></figure>
+      <figure><img src="fotos/garland-despues-02.jpg" alt="Después — Frente y lateral, 75 Garland Street"><figcaption data-es="Después — Frente y lateral" data-en="After — Front and side">Después — Frente y lateral</figcaption></figure>
+      <figure><img src="fotos/garland-despues-03.jpg" alt="Después — Frente de la casa, 75 Garland Street"><figcaption data-es="Después — Frente de la casa" data-en="After — Front of the house">Después — Frente de la casa</figcaption></figure>
+      <figure><img src="fotos/garland-despues-04.jpg" alt="Después — Porche envolvente, 75 Garland Street"><figcaption data-es="Después — Porche envolvente" data-en="After — Wraparound porch">Después — Porche envolvente</figcaption></figure>
+      <figure><img src="fotos/garland-despues-05.jpg" alt="Después — Siding lateral, 75 Garland Street"><figcaption data-es="Después — Siding lateral" data-en="After — Side siding">Después — Siding lateral</figcaption></figure>
+      <figure><img src="fotos/garland-despues-06.jpg" alt="Después — Ventana saliente, 75 Garland Street"><figcaption data-es="Después — Ventana saliente" data-en="After — Bay window">Después — Ventana saliente</figcaption></figure>
+      <figure><img src="fotos/garland-despues-07.jpg" alt="Después — Lateral y ventana saliente, 75 Garland Street"><figcaption data-es="Después — Lateral y ventana saliente" data-en="After — Side and bay window">Después — Lateral y ventana saliente</figcaption></figure>
+      <figure><img src="fotos/garland-despues-08.jpg" alt="Después — Entrada principal, 75 Garland Street"><figcaption data-es="Después — Entrada principal" data-en="After — Main entrance">Después — Entrada principal</figcaption></figure>
+      <figure><img src="fotos/garland-despues-09.jpg" alt="Después — Frente y porche envolvente, 75 Garland Street"><figcaption data-es="Después — Frente y porche envolvente" data-en="After — Front and wraparound porch">Después — Frente y porche envolvente</figcaption></figure>
+      <figure><img src="fotos/garland-despues-10.jpg" alt="Después — Vista desde la calle, lateral y frente, 75 Garland Street"><figcaption data-es="Después — Vista desde la calle, lateral y frente" data-en="After — Street view, side and front">Después — Vista desde la calle, lateral y frente</figcaption></figure>
+      <figure><img src="fotos/garland-despues-11.jpg" alt="Después — Frente de la casa y entrada, 75 Garland Street"><figcaption data-es="Después — Frente de la casa y entrada" data-en="After — Front of the house and entrance">Después — Frente de la casa y entrada</figcaption></figure>
     </div>
     <p class="siguiente"><a href="proyecto-deck-azotea.html">Deck en Azotea &gt;</a></p>
   </main>
