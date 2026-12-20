@@ -59,14 +59,18 @@
 
   /* Lightbox (5-dic-2026, pedido de Victor): clic en una foto la muestra en tamaño normal, con Previous / Next. */
   .galeria img, .principal{cursor:pointer}
-  .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; z-index:100}
+  .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; z-index:100; overflow:hidden; touch-action:none}
   .lightbox.abierto{display:flex}
-  .lightbox img{max-width:92vw; max-height:85vh; object-fit:contain; border-radius:4px}
-  .lightbox button{position:absolute; background:rgba(14,61,107,.9); color:#fff; border:2px solid #fff; border-radius:6px; font-weight:bold; cursor:pointer; padding:12px 18px; font-size:16px}
+  .lightbox img{max-width:92vw; max-height:85vh; object-fit:contain; border-radius:4px; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-user-drag:none; will-change:transform}
+  .lightbox:fullscreen img{max-width:98vw; max-height:94vh}
+  .lightbox button{position:absolute; z-index:2; background:rgba(14,61,107,.9); color:#fff; border:2px solid #fff; border-radius:6px; font-weight:bold; cursor:pointer; padding:12px 18px; font-size:16px}
   .lb-prev{left:16px; top:50%; transform:translateY(-50%)}
   .lb-next{right:16px; top:50%; transform:translateY(-50%)}
   .lb-cerrar{top:16px; right:16px; padding:8px 14px}
-  .lb-contador{position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:#fff; font-weight:bold}
+  .lb-full{top:16px; left:16px; padding:8px 12px; line-height:0}
+  .lb-full svg{width:20px; height:20px; fill:#fff}
+  .lb-contador{position:absolute; z-index:2; bottom:18px; left:50%; transform:translateX(-50%); color:#fff; font-weight:bold}
+  .lb-ayuda{position:absolute; z-index:2; bottom:46px; left:50%; transform:translateX(-50%); color:#cfe0f0; font-size:13px; white-space:nowrap; pointer-events:none}
   @media(max-width:640px){.logo-pie{width:150px} .logo img{width:150px} .llamar-fijo{display:flex} header.escondido{transform:translateY(-110%)} .hamburguesa{margin-left:0} .lema-movil{display:block; flex:1; min-width:0; text-align:center; color:#fff; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .logo{flex:1 1 100%; min-width:0} .logo .nombre{font-size:15px; flex:1; min-width:0} .logo .nombre span{font-size:9px} .barra{gap:8px} header{padding:4px 12px} .hamburguesa{display:block} nav{display:none; flex-basis:100%; margin-left:0; padding:6px 0 12px} nav.abierto{display:block; background:var(--azul); border-radius:0 0 10px 10px; padding:6px 12px 12px} nav.abierto a{display:block; margin:10px 0; padding:6px 8px; font-size:20px} nav.abierto a.tocado{background:rgba(255,255,255,.18); border-radius:6px} html{scroll-padding-top:185px} .lightbox button{padding:10px 12px; font-size:14px} .lb-prev,.lb-next{display:none}}
 </style>
 </head>
@@ -244,10 +248,12 @@ document.querySelectorAll('nav a').forEach(function(a){
 
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada">
+  <button class="lb-full" id="lb-full" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
   <button class="lb-cerrar" id="lb-cerrar" aria-label="Cerrar">✕</button>
   <button class="lb-prev" id="lb-prev">‹ Previous</button>
-  <img id="lb-img" src="" alt="Foto del proyecto ampliada">
+  <img id="lb-img" src="" alt="Foto del proyecto ampliada" draggable="false">
   <button class="lb-next" id="lb-next">Next ›</button>
+  <span class="lb-ayuda" data-es="Pinza o doble toque para ampliar · arrastra para mover" data-en="Pinch or double-tap to zoom · drag to move">Pinza o doble toque para ampliar · arrastra para mover</span>
   <span class="lb-contador" id="lb-contador"></span>
 </div>
 <script>
@@ -258,40 +264,147 @@ document.querySelectorAll('nav a').forEach(function(a){
   var img = document.getElementById('lb-img');
   var contador = document.getElementById('lb-contador');
   var i = 0;
+  /* Zoom y pantalla completa (pedido de Victor, 19-dic-2026): pinza o doble
+     toque/clic amplía, arrastrar mueve la foto ampliada, la rueda del ratón
+     también amplía. El swipe cambia de foto solo sin ampliar. */
+  var escala = 1, tx = 0, ty = 0;
+  function aplicar(){
+    var maxX = Math.max(0, (img.clientWidth * escala - caja.clientWidth) / 2);
+    var maxY = Math.max(0, (img.clientHeight * escala - caja.clientHeight) / 2);
+    tx = Math.max(-maxX, Math.min(maxX, tx));
+    ty = Math.max(-maxY, Math.min(maxY, ty));
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + escala + ')';
+    img.style.cursor = escala > 1 ? 'grabbing' : 'grab';
+  }
+  function reiniciar(){ escala = 1; tx = 0; ty = 0; aplicar(); }
+  function ampliarHacia(nueva, x, y){
+    nueva = Math.max(1, Math.min(4, nueva));
+    var cx = caja.clientWidth / 2, cy = caja.clientHeight / 2;
+    var ux = x - cx, uy = y - cy;
+    tx = ux - (ux - tx) * (nueva / escala);
+    ty = uy - (uy - ty) * (nueva / escala);
+    escala = nueva;
+    if(escala <= 1){ tx = 0; ty = 0; }
+    aplicar();
+  }
   function mostrar(n){
     i = (n + fotos.length) % fotos.length;
     img.src = fotos[i].src;
     img.alt = fotos[i].alt;
     contador.textContent = (i+1) + ' / ' + fotos.length;
+    reiniciar();
   }
   function abrir(n){ mostrar(n); caja.classList.add('abierto'); document.body.style.overflow='hidden'; }
-  function cerrar(){ caja.classList.remove('abierto'); document.body.style.overflow=''; }
+  function cerrar(){
+    caja.classList.remove('abierto'); document.body.style.overflow='';
+    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    reiniciar();
+  }
   fotos.forEach(function(f, n){ f.addEventListener('click', function(){ abrir(n); }); });
   if(principal){ principal.addEventListener('click', function(){ abrir(0); }); }
   document.getElementById('lb-prev').addEventListener('click', function(e){ e.stopPropagation(); mostrar(i-1); });
   document.getElementById('lb-next').addEventListener('click', function(e){ e.stopPropagation(); mostrar(i+1); });
   document.getElementById('lb-cerrar').addEventListener('click', cerrar);
-  caja.addEventListener('click', function(e){ if(e.target===caja) cerrar(); });
+  var btnFull = document.getElementById('lb-full');
+  if(caja.requestFullscreen || caja.webkitRequestFullscreen){
+    btnFull.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else if(caja.requestFullscreen){ var p = caja.requestFullscreen(); if(p && p.catch) p.catch(function(){}); }
+      else { caja.webkitRequestFullscreen(); }
+    });
+  } else { btnFull.style.display = 'none'; }
+  document.addEventListener('fullscreenchange', function(){ aplicar(); });
+  var ultimoGesto = 0;
+  caja.addEventListener('click', function(e){
+    if(e.target === caja && escala <= 1 && Date.now() - ultimoGesto > 350) cerrar();
+  });
   document.addEventListener('keydown', function(e){
     if(!caja.classList.contains('abierto')) return;
     if(e.key==='ArrowLeft') mostrar(i-1);
     if(e.key==='ArrowRight') mostrar(i+1);
-    if(e.key==='Escape') cerrar();
+    if(e.key==='Escape' && !document.fullscreenElement) cerrar();
+    if(e.key==='+' || e.key==='=') ampliarHacia(escala * 1.4, caja.clientWidth/2, caja.clientHeight/2);
+    if(e.key==='-') ampliarHacia(escala / 1.4, caja.clientWidth/2, caja.clientHeight/2);
+    if(e.key==='0') reiniciar();
   });
-  /* Gestos en móvil (pedido de Victor, 6-dic-2026): deslizar el dedo a la izquierda o derecha cambia de foto. */
-  var toqueX = 0, toqueY = 0;
-  caja.addEventListener('touchstart', function(e){
-    var t = e.changedTouches[0];
-    toqueX = t.clientX; toqueY = t.clientY;
-  }, {passive:true});
-  caja.addEventListener('touchend', function(e){
+  caja.addEventListener('wheel', function(e){
     if(!caja.classList.contains('abierto')) return;
-    var t = e.changedTouches[0];
-    var dx = t.clientX - toqueX, dy = t.clientY - toqueY;
-    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){
-      if(dx < 0) mostrar(i+1); else mostrar(i-1);
+    e.preventDefault();
+    ampliarHacia(escala * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
+  }, {passive:false});
+  /* Gestos con Pointer Events: 1 dedo = swipe (sin ampliar) o arrastre
+     (ampliada); 2 dedos = pinza; doble toque/clic = ampliar o volver. */
+  var punteros = {};
+  var inicio = null, pinza = null, ultimoToque = 0, ultimoToqueX = 0, ultimoToqueY = 0;
+  function listaPunteros(){ return Object.keys(punteros).map(function(k){ return punteros[k]; }); }
+  caja.addEventListener('pointerdown', function(e){
+    if(e.target.closest && e.target.closest('button')) return;
+    caja.setPointerCapture(e.pointerId);
+    punteros[e.pointerId] = {x:e.clientX, y:e.clientY};
+    var ps = listaPunteros();
+    if(ps.length === 1){
+      inicio = {x:e.clientX, y:e.clientY, tx:tx, ty:ty, t:Date.now(), movido:false};
+      pinza = null;
+    } else if(ps.length === 2){
+      var dx = ps[0].x - ps[1].x, dy = ps[0].y - ps[1].y;
+      pinza = {dist:Math.hypot(dx, dy), escala:escala,
+               mx:(ps[0].x + ps[1].x)/2, my:(ps[0].y + ps[1].y)/2, tx:tx, ty:ty};
+      inicio = null;
     }
-  }, {passive:true});
+  });
+  caja.addEventListener('pointermove', function(e){
+    if(!punteros[e.pointerId]) return;
+    punteros[e.pointerId] = {x:e.clientX, y:e.clientY};
+    var ps = listaPunteros();
+    if(ps.length === 2 && pinza){
+      var dx = ps[0].x - ps[1].x, dy = ps[0].y - ps[1].y;
+      var mx = (ps[0].x + ps[1].x)/2, my = (ps[0].y + ps[1].y)/2;
+      tx = pinza.tx + (mx - pinza.mx);
+      ty = pinza.ty + (my - pinza.my);
+      ampliarHacia(pinza.escala * Math.hypot(dx, dy) / pinza.dist, mx, my);
+      ultimoGesto = Date.now();
+    } else if(ps.length === 1 && inicio){
+      var ddx = e.clientX - inicio.x, ddy = e.clientY - inicio.y;
+      if(Math.abs(ddx) > 6 || Math.abs(ddy) > 6) inicio.movido = true;
+      if(escala > 1 && inicio.movido){
+        tx = inicio.tx + ddx; ty = inicio.ty + ddy; aplicar();
+        ultimoGesto = Date.now();
+      }
+    }
+  });
+  function soltar(e){
+    if(!punteros[e.pointerId]) return;
+    delete punteros[e.pointerId];
+    var ps = listaPunteros();
+    if(pinza){
+      if(ps.length === 1){
+        inicio = {x:ps[0].x, y:ps[0].y, tx:tx, ty:ty, t:Date.now(), movido:true};
+      }
+      if(ps.length === 0) pinza = null;
+      ultimoGesto = Date.now();
+      return;
+    }
+    if(!inicio) return;
+    var dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
+    var dur = Date.now() - inicio.t;
+    if(escala <= 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){
+      ultimoGesto = Date.now();
+      if(dx < 0) mostrar(i+1); else mostrar(i-1);
+    } else if(!inicio.movido && dur < 350){
+      var ahora = Date.now();
+      if(ahora - ultimoToque < 350 && Math.hypot(e.clientX - ultimoToqueX, e.clientY - ultimoToqueY) < 40){
+        ultimoToque = 0; ultimoGesto = ahora;
+        if(escala > 1) reiniciar(); else ampliarHacia(2.5, e.clientX, e.clientY);
+      } else {
+        ultimoToque = ahora; ultimoToqueX = e.clientX; ultimoToqueY = e.clientY;
+      }
+    }
+    inicio = null;
+  }
+  caja.addEventListener('pointerup', soltar);
+  caja.addEventListener('pointercancel', soltar);
+  img.addEventListener('dragstart', function(e){ e.preventDefault(); });
 })();
 </script>
 
